@@ -118,6 +118,9 @@ html.cine .reel-cap{position:absolute;left:0;right:0;bottom:3.2vh;margin:0;text-
 .gallery-head{padding:0 var(--pad)}
 .gallery-head .mono:first-child{color:var(--amber)}
 .gallery-head .title{margin-top:.75rem}
+.reel-link{margin-top:1.25rem}
+.reel-link a{display:inline-block;padding:.45rem 0;border-bottom:1px solid var(--line);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.reel-link a:hover{color:var(--amber);border-color:var(--amber)}
 .gallery-track{display:flex;gap:clamp(1.25rem,3vw,3rem);padding:clamp(2.5rem,6vh,4rem) var(--pad) 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery-track::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(82vw,640px);scroll-snap-align:start;will-change:transform}

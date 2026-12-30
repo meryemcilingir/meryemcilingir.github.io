@@ -23,8 +23,9 @@ No gradients, icons, emoji, boxed card grids or dotted backgrounds. One static g
 ## Home page (index.html)
 1. Intro (first visit per session, ≈1.2 s, any key/click skips): name assembles letter by letter, curtain lifts.
 2. Hero: name over the AURA loop (OFFSCRIPT's audiovisual record), one line, mono location line.
-   Desktop: on scroll the showreel fades in full-screen and scales (1 → .72) into a framed player over a dimmed AURA;
-   round "Play with sound" button loads the full showreel with sound. Phone: AURA behind the name, framed showreel below.
+   Desktop: on scroll a 14 s Tonoz + Adaptif reel (cut from the showreel, 30–44 s) fades in full-screen and scales
+   (1 → .72) into a framed player over a dimmed AURA; "Play with sound" plays that reel with its music.
+   Phone: AURA behind the name, framed reel below. The full 49 s showreel (with the brand sites) is a link in the gallery.
 3. № 01 Tonoz, № 02 Adaptif: pinned full-screen panels (desktop), video clip-reveal + scale 1.15 → 1,
    title mask-reveal, odometer number, stack line, buttons. Marquees between them drift with scroll velocity.
 4. № 03 Brand websites & 3D: pinned horizontal gallery (desktop) with velocity skew/scale; native swipe on phones.

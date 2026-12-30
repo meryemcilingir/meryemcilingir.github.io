@@ -22,15 +22,15 @@ No gradients, icons, emoji, boxed card grids or dotted backgrounds. One static g
 
 ## Home page (index.html)
 1. Intro (first visit per session, ≈1.2 s, any key/click skips): name assembles letter by letter, curtain lifts.
-2. Hero: name over the AURA loop (OFFSCRIPT's audiovisual record), one line, mono location line.
-   Desktop: on scroll a 14 s Tonoz + Adaptif reel (cut from the showreel, 30–44 s) fades in full-screen and scales
-   (1 → .72) into a framed player over a dimmed AURA; "Play with sound" plays that reel with its music.
-   Phone: AURA behind the name, framed reel below. The full 49 s showreel (with the brand sites) is a link in the gallery.
-3. № 01 Tonoz, № 02 Adaptif: pinned full-screen panels (desktop), video clip-reveal + scale 1.15 → 1,
-   title mask-reveal, odometer number, stack line, buttons. Marquees between them drift with scroll velocity.
-4. № 03 Brand websites & 3D: pinned horizontal gallery (desktop) with velocity skew/scale; native swipe on phones.
-5. How I work: four large lines, revealed one by one.
-6. Contact: giant "Let's talk" (amber fill on hover) → e-mail; Email, GitHub, LinkedIn, CV, Fiverr (hidden until set).
+2. Hero: name over the AURA loop (OFFSCRIPT's audiovisual record, played at 1.6×), one line, mono location line.
+   On desktop the hero drifts away on scroll (no pinning). No showreel here.
+3. About: who I am in two sentences, what I care about, the stack, and a dated timeline
+   (Tonoz, Adaptif, Bilicisoft, Hacettepe IT, degree). Ends with "Here are a few things I've built ↓".
+4. № 01 Tonoz, № 02 Adaptif: pinned panels (desktop), video clip-reveal, title mask-reveal, odometer, buttons.
+5. № 03 Brand websites & 3D: pinned horizontal gallery (desktop), native swipe on phones; full showreel link here.
+6. How I work: four concrete habits, each with the real detail behind it (35 notes, break branches, 228 checks, review).
+7. Contact: "Working on something? Write to me." + the e-mail address as the big link; GitHub, LinkedIn, CV.
+Copy is first person and specific; serif italics only in the hero line and the two panel lines; no marquees.
 
 ## Case studies (work/*.html) and the article (writing/)
 Dark long-form, 68ch column, 19 px. Exactly one interaction per case study:
@@ -44,10 +44,9 @@ recoloured through the old CSS variable names in `css/longform.css`.
 | Line reveal            | SplitText lines + mask, yPercent 110 → 0, 1.05 s, expo.out, stagger .06 |
 | Media reveal           | clip-path inset(100% 0 0 0) → 0, 1.3 s; inner video scale 1.15 → 1, 1.6 s |
 | Odometer               | each digit rolls two cycles, 1.8–2.3 s expo.out, ends on the exact value |
-| Hero scrub             | pinned 120 %, scrub .6                                                |
+| Hero drift             | scrub over the hero height: AURA yPercent 12, scale 1.06, text fades  |
 | Panels                 | pinned 60 %, media parallax −6 %                                      |
 | Gallery                | pinned horizontal scroll, scrub .8, skew ±5°, scale ≥ .96 from velocity |
-| Marquee                | 28 s / 38 s loop; timeScale follows scroll velocity, settles in 1.2 s |
 | Smooth scroll          | Lenis lerp .1 (wheel only; touch native)                              |
 | Cursor                 | 10 px amber dot → 88 px circle with "View"/"Play"/"Email"; magnetic buttons (×.3) |
 | Page transitions       | cross-document View Transitions (fade/slide); curtain fallback (js/nav.js) |

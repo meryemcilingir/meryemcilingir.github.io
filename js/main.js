@@ -92,20 +92,12 @@ const odometer = p => {
   onEnter($('.odo', p), () => cols.forEach(([col, dur]) => G.fromTo(col, { yPercent: 0 }, { yPercent: -100 * 20 / 21, duration: dur, ease: EXPO })));
 };
 
-/* ── hero: AURA behind the name; on desktop the showreel fades in and scales into a framed player ── */
-const aura = $('.aura'), reel = $('.reel-video'), sound = $('[data-sound]');
-let reelIdle = false;                      // desktop: the showreel loads only once the visitor scrolls
-if (aura) autoLoop(aura, .05);
-if (reel) {
-  const full = $('source', reel).src;
-  reel.loop = true; reel.muted = true; reel.dataset.src = reel.dataset.loop;
-  autoLoop(reel, .2, () => !reel.dataset.user && !reelIdle);
-  sound.hidden = false;
-  sound.addEventListener('click', () => {
-    reel.dataset.user = 1; sound.hidden = true;
-    reel.src = full; reel.loop = false; reel.muted = false; reel.controls = true; reel.currentTime = 0;
-    play(reel); reel.focus();
-  });
+/* ── hero: AURA behind the name (played faster than recorded); a gentle drift as the hero scrolls away ── */
+const aura = $('.aura');
+if (aura) {
+  const rate = +aura.dataset.rate || 1;
+  aura.addEventListener('playing', () => { aura.playbackRate = rate; });
+  autoLoop(aura, .05);
 }
 const heroIn = () => {
   $('#name').dataset.done = $('.hero-line').dataset.done = 1;
@@ -113,19 +105,18 @@ const heroIn = () => {
   G.from('.hero-meta', { opacity: 0, y: 12, duration: .9, ease: EXPO, delay: .45 });
 };
 mm.add('(min-width: 900px)', () => {
-  html.classList.add('cine'); reelIdle = true;
-  const tl = G.timeline({ scrollTrigger: {
-    trigger: '.hero', start: 'top top', end: '+=120%', pin: true, scrub: .6,
-    onUpdate: s => { if (reelIdle && s.progress > .02) { reelIdle = false; if (!SAVE && !reel.dataset.user) { reel.src = reel.dataset.src; play(reel); } } }
-  } });
-  tl.to('.hero-text', { yPercent: -30, autoAlpha: 0, ease: 'none', duration: .45 }, 0)
-    .to('.aura', { opacity: .35, scale: 1.08, ease: 'none', duration: 1 }, 0)
-    .fromTo('.reel', { autoAlpha: 0, scale: 1, borderRadius: 0 }, { autoAlpha: 1, ease: 'none', duration: .4 }, .1)
-    .to('.reel', { scale: .72, borderRadius: 22, ease: 'none', duration: .9 }, .1)
-    .fromTo(sound, { autoAlpha: 0, scale: .7 }, { autoAlpha: 1, scale: 1, ease: 'none', duration: .2 }, .8)
-    .to('.reel-cap', { opacity: 1, ease: 'none', duration: .2 }, .85);
-  return () => { html.classList.remove('cine'); reelIdle = false; };
+  G.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.aura', { yPercent: 12, scale: 1.06, opacity: .5, ease: 'none' }, 0)
+    .to('.hero-text', { yPercent: -18, opacity: 0, ease: 'none' }, 0);
 });
+
+/* ── about: the timeline rows and the link into the work come in one by one ── */
+const rows = $$('.timeline li');
+G.set(rows, { opacity: 0, y: 18 }); G.set('.to-work', { opacity: 0, y: 18 });
+onEnter($('.timeline'), () => G.to(rows, { opacity: 1, y: 0, duration: .9, ease: EXPO, stagger: .08 }));
+onEnter($('.to-work'), () => G.to('.to-work', { opacity: 1, y: 0, duration: .9, ease: EXPO }));
+G.set(['.about-text', '.about-stack'], { opacity: 0, y: 14 });
+onEnter($('.about-text'), () => G.to(['.about-text', '.about-stack'], { opacity: 1, y: 0, duration: .9, ease: EXPO, stagger: .1, delay: .3 }));
 
 /* ── project panels: media reveal + text on enter; pinned with a slow parallax on desktop ── */
 $$('.panel').forEach(p => {
@@ -144,15 +135,6 @@ $$('.panel').forEach(p => {
       .to(media, { yPercent: -6, ease: 'none' });
   });
 });
-
-/* ── marquees: drift; speed and direction follow scroll velocity ── */
-const tracks = $$('.marquee-track').map((t, i) => G.to(t, { xPercent: -50, repeat: -1, ease: 'none', duration: i ? 38 : 28 }));
-let settle = null;
-ST.create({ onUpdate: s => {
-  const v = s.getVelocity() / 300, ts = G.utils.clamp(-6, 6, (v >= 0 ? 1 : -1) * (1 + Math.abs(v)));
-  settle && settle.kill(); tracks.forEach(tw => tw.timeScale(ts));
-  settle = G.to(tracks, { timeScale: ts > 0 ? 1 : -1, duration: 1.2, ease: 'power3.out' });
-} });
 
 /* ── brand gallery: horizontal pinned scroll on desktop, native swipe on touch ── */
 const gal = $('.gallery'), track = $('.gallery-track', gal), shots = $$('.shot', gal);
@@ -173,8 +155,9 @@ mm.add('(min-width: 900px)', () => {
   });
 });
 
-/* ── every other split heading (gallery, how I work, contact) and the contact links ── */
+/* ── every other split heading (about, gallery, how I work, contact) and the contact links ── */
 $$('[data-split]').forEach(el => el.closest('.hero') || splitIn(el));
+$$('.how-small').forEach(el => { G.set(el, { opacity: 0, y: 12 }); onEnter(el, () => G.to(el, { opacity: 1, y: 0, duration: .9, ease: EXPO, delay: .2 })); });
 const links = $$('.contact-links li:not([hidden])');
 G.set(links, { opacity: 0, y: 16 });
 onEnter($('.contact-links'), () => G.to(links, { opacity: 1, y: 0, duration: .8, ease: EXPO, stagger: .06 }));

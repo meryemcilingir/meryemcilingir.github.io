@@ -50,32 +50,41 @@
   <a class="bar-mark" href="#main" aria-label="MÇ, Meryem Çilingir, back to top">MÇ</a>
   <nav aria-label="Main">
     <a href="#work" data-magnetic>Work</a>
-    <a href="#how" data-magnetic>How I work</a>
+    <a href="#about" data-magnetic>About</a>
     <a href="#contact" data-magnetic>Contact</a>
   </nav>
 </header>
 
 <main id="main">
 
-<!-- ══ HERO: name over AURA, then the showreel scales into a framed player ═══ -->
+<!-- ══ HERO: name over AURA ═════════════════════════════════════ -->
 <section class="hero" aria-labelledby="name">
   <div class="hero-top">
     <video class="aura" muted loop playsinline preload="none" poster="assets/aura-poster.webp" width="1280" height="720"
-      data-src="assets/aura-loop.mp4" aria-hidden="true" tabindex="-1"></video>
+      data-src="assets/aura-loop.mp4" data-rate="1.6" aria-hidden="true" tabindex="-1"></video>
     <div class="hero-text">
       <h1 id="name" class="display" data-split><span class="line-a">Meryem</span> <span class="line-b">Çilingir</span></h1>
       <p class="hero-line" data-split>Full-stack developer. I build SaaS that has to be correct, and websites that <em>move</em>.</p>
       <p class="mono hero-meta">Türkiye, UTC+3 · Open to remote roles and contract work in the EU/UK</p>
     </div>
   </div>
-  <div class="reel" data-cursor="Play">
-    <video class="reel-video" controls preload="none" playsinline poster="assets/saas-reel-poster.webp" width="1280" height="720"
-      data-loop="assets/saas-reel-loop.mp4" aria-label="Tonoz and Adaptif, 14 seconds: music, no narration">
-      <source src="assets/saas-reel.mp4" type="video/mp4">
-    </video>
-    <button class="round" type="button" data-sound hidden><span>Play with sound</span></button>
+</section>
+
+<!-- ══ ABOUT: who I am and what I do, then into the work ══════════ -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="about-main">
+    <h2 id="about-h" class="about-lead" data-split>Hi, I'm Meryem. I build business software, and I spend most of my time on the parts people only notice when they break.</h2>
+    <p class="about-text">Hotel operations, school exams, menus with an admin panel. I care about what happens when things go wrong: the wrong user asking for the wrong data, two people clicking at the same time, a walk-in guest at 2 a.m. And I build brand websites, because software should also look good.</p>
+    <p class="mono about-stack">.NET · ASP.NET Core · EF Core · PostgreSQL · Angular · NestJS · Prisma · Next.js · Three.js · GSAP</p>
   </div>
-  <p class="mono reel-cap">Tonoz and <span data-name="product2">Adaptif</span> · the two SaaS products I designed and built</p>
+  <ol class="timeline" aria-label="What I have been doing">
+    <li><span class="mono">Dec 2026 – now</span><p><b>Tonoz</b>, a hotel operations SaaS. Six releases so far.</p></li>
+    <li><span class="mono">Jul – Dec 2026</span><p><b><span data-name="product2">Adaptif</span></b>, a learning and exam platform. The demo is live on Render.</p></li>
+    <li><span class="mono">Jun – Oct 2026</span><p><b>Bilicisoft</b>. Angular developer, then pre-sales: I showed our software to public-sector clients, ministries included.</p></li>
+    <li><span class="mono">Nov 2025 – May 2026</span><p><b>Hacettepe University IT department</b>, part-time. I fixed issues on the university's websites while I studied.</p></li>
+    <li><span class="mono">2024 – 2026</span><p><b>Associate degree in Computer Programming</b>, Hacettepe University.</p></li>
+  </ol>
+  <a class="to-work" href="#work" data-magnetic><span>Here are a few things I've built</span> <span aria-hidden="true">↓</span></a>
 </section>
 
 <!-- ══ WORK ════════════════════════════════════════════════════════ -->
@@ -102,10 +111,6 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
-  <span>.NET · Angular · PostgreSQL · NestJS · Next.js · Three.js · GSAP · Astro · </span><span>.NET · Angular · PostgreSQL · NestJS · Next.js · Three.js · GSAP · Astro · </span>
-</div></div>
-<p class="sr">Stack: .NET, Angular, PostgreSQL, NestJS, Next.js, Three.js, GSAP, Astro.</p>
 
 <section class="panel flip" id="adaptif" aria-labelledby="adaptif-h">
   <div class="panel-media" data-reveal-media data-cursor="View">
@@ -129,16 +134,13 @@
   </div>
 </section>
 
-<div class="marquee slow" aria-hidden="true"><div class="marquee-track">
-  <span>Concept projects · Brand websites · 3D product pages · </span><span>Concept projects · Brand websites · 3D product pages · </span>
-</div></div>
 
 <!-- Gallery: copy one <article class="shot"> to add a site (README.md → "Gallery item") -->
 <section class="gallery" id="brand" aria-labelledby="brand-h">
   <div class="gallery-head">
     <p class="mono">№ 03</p>
-    <h3 id="brand-h" class="title" data-split>Brand websites <em>&amp; 3D</em></h3>
-    <p class="panel-line soft">Concept projects for fictional brands, designed and built by me.</p>
+    <h3 id="brand-h" class="title" data-split>Brand websites &amp; 3D</h3>
+    <p class="panel-line soft">Smaller projects for brands I made up: a hotel, two cafés, a headphone, a design studio. I use them to try motion and 3D.</p>
     <p class="mono reel-link"><a href="assets/showreel-16x9.mp4">Full showreel · 49 s · sound</a></p>
   </div>
   <div class="gallery-track">
@@ -186,19 +188,20 @@
 <section class="how" id="how" aria-labelledby="how-h">
   <h2 id="how-h" class="mono">How I work</h2>
   <ol class="how-list">
-    <li data-split>I write decisions <em>down</em>.</li>
-    <li data-split>I prove fixes with tests that <em>fail</em> without them.</li>
-    <li data-split>Security and privacy <em>by default</em>.</li>
-    <li data-split>I use AI agents, and I <em>review</em> every change.</li>
+    <li><p class="how-big" data-split>Before a big change, I write down why.</p><p class="how-small">Tonoz has 35 of these notes, each with the options I said no to.</p></li>
+    <li><p class="how-big" data-split>I break my own fixes on purpose.</p><p class="how-small">When I fix a bug, I undo the fix on a throwaway branch and check that the new test fails. If it doesn't, the test is useless.</p></li>
+    <li><p class="how-big" data-split>Hotel A never sees Hotel B.</p><p class="how-small">Every endpoint is called with the wrong hotel's ids on every push: 228 checks, 0 leaks.</p></li>
+    <li><p class="how-big" data-split>AI writes code with me. I decide what stays.</p><p class="how-small">I use coding agents to move faster, and I review every change before it goes in.</p></li>
   </ol>
 </section>
 
 <!-- ══ CONTACT ═════════════════════════════════════════════════════ -->
 <section class="contact" id="contact" aria-labelledby="talk">
-  <h2 id="talk" class="display talk"><a data-link="email" href="mailto:meryemcilingir.dev@gmail.com" data-cursor="Email">Let's <em>talk</em><span class="fill" aria-hidden="true">Let's <em>talk</em></span></a></h2>
-  <p class="panel-line soft">Available for SaaS MVPs, .NET APIs, Angular dashboards and fast brand websites.</p>
+  <p class="mono">Contact</p>
+  <h2 id="talk" class="contact-lead" data-split>Working on something? Write to me.</h2>
+  <p class="contact-mail"><a data-link="email" href="mailto:meryemcilingir.dev@gmail.com" data-cursor="Email">meryemcilingir.dev@gmail.com<span class="fill" aria-hidden="true">meryemcilingir.dev@gmail.com</span></a></p>
+  <p class="panel-line soft">I'm open to remote roles and contract work in the EU and UK: .NET APIs, Angular dashboards, SaaS MVPs and fast brand websites.</p>
   <ul class="contact-links">
-    <li><a data-link="email" href="mailto:meryemcilingir.dev@gmail.com" data-magnetic>Email</a></li>
     <li><a data-link="github" href="https://github.com/meryemcilingir" data-magnetic>GitHub</a></li>
     <li><a data-link="linkedin" href="https://www.linkedin.com/in/meryem-%C3%A7ilingir/" data-magnetic>LinkedIn</a></li>
     <li><a data-link="cv" href="assets/Meryem-Cilingir-CV.pdf" download data-magnetic>CV <span class="sr">(PDF)</span></a></li>
@@ -210,7 +213,7 @@
 </main>
 <footer class="foot">
   <p class="mono">© 2026 Meryem Çilingir</p>
-  <p class="mono">Hand-built: HTML, CSS, GSAP, Lenis. No cookies, no trackers.</p>
+  <p class="mono">Designed and built by me, in Türkiye</p>
 </footer>
 <div class="cursor" aria-hidden="true"><span></span></div>
 <div class="grain" aria-hidden="true"></div>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DRAFT: Meryem will rewrite in her voice -->
+<!-- Hidden until approved: noindex below, not in sitemap.xml, Writing section on index.html is `hidden`. -->
+<meta name="robots" content="noindex">
+<title>Midnight bookings: when “today” means last night · Meryem Çilingir</title>
+<meta name="description" content="After midnight, a hotel walk-in belongs to the business date, not the calendar date. How a CI run that crossed midnight found the bug in Tonoz, and how I proved the fix.">
+<link rel="canonical" href="https://meryemcilingir.github.io/writing/midnight-bookings.html">
+<meta name="theme-color" content="#F5F0E6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Midnight bookings: when “today” means last night">
+<meta property="og:description" content="After midnight, a walk-in belongs to the hotel's business date, not the calendar date.">
+<meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/source-serif-4-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header><p class="draft-banner">Draft · not published yet</p></header>
+<main id="main" class="article">
+<article class="grid" aria-labelledby="t">
+  <p class="margin"><span class="sec-no">Writing</span>Tonoz v0.4.1<br>29 Dec 2026</p>
+  <h1 id="t">Midnight bookings: when “today” means last night</h1>
+  <p class="lead">After midnight, a walk-in belongs to the hotel's business date, not the calendar date. A CI run that crossed midnight found the place where Tonoz got this wrong.</p>
+
+  <figure class="fig bd breakout" data-bd aria-labelledby="bd-cap">
+    <div class="controls"><label class="label" for="bd">Hotel clock, Istanbul</label><output class="now" for="bd" data-now>02:00</output></div>
+    <div class="tl" aria-hidden="true">
+      <span class="mark" style="left:33.333%"><span>00:00 · calendar date changes</span></span>
+      <span class="mark" style="left:66.667%"><span>walk-in</span></span>
+      <span class="mark audit" style="left:83.333%"><span>Night audit (run by the front desk, 03:00 in this example)</span></span>
+    </div>
+    <input type="range" id="bd" min="0" max="24" step="1" value="16" aria-valuetext="02:00" disabled>
+    <div class="scale" aria-hidden="true"><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div>
+    <div class="rows">
+      <div class="r"><span class="label">Calendar date</span><span class="date" data-cal>13 June</span></div>
+      <div class="r"><span class="label">Hotel business date</span><span class="date diff" data-biz>12 June</span></div>
+    </div>
+    <p class="walkin" data-walk aria-live="polite">A walk-in at 02:00 is booked for the night of <b>12 June</b>: last night, on the business date.</p>
+    <figcaption id="bd-cap"><b>Fig. 1</b> The calendar changes at midnight. The hotel's day changes when the front desk runs the night audit. Between the two, a guest who walks in belongs to last night.</figcaption>
+  </figure>
+
+  <div class="prose">
+  <h2>The bug</h2>
+  <p>A hotel does not change its day at midnight. It changes it at the night audit, which the front desk runs when it closes the day. Only then does the business date move forward. Until then, the hotel is still in yesterday.</p>
+  <p>So a guest who walks in at 02:00 is a guest for last night. They sleep in the room tonight, which on the hotel's books is the night of the 12th, and they pay the rate for that night. If the system books them for the 13th, the booking, the price and the charge are all for the wrong night.</p>
+  <p>Tonoz knew this in most places. Not in all of them.</p>
+
+  <h2>My first guess was wrong</h2>
+  <p>On 28 December, the shuffled end-to-end run for another pull request (#130) failed 42 times in rounds 3 to 5. The failing tests all booked a room, and one of them, “the own room type is bookable”, timed out.</p>
+  <p>The change under test had nothing to do with bookings. I noticed the run had crossed midnight in the hotel's time zone, 21:00 UTC, and that a run started after midnight was green. So I filed it on the known-flaky list as a test problem: the fixture could take the later of the two dates. I noted, as an open question, whether the front desk should book for the business date at all between midnight and the audit.</p>
+  <p>That was the wrong way round. The test was right. It booked for the business date, the way a real front desk would. The product answered “arrival in the past”.</p>
+
+  <h2>What the CI logs showed</h2>
+  <p>On 29 December I decided the product question: between midnight and the night audit, the front desk books and sells the business date. Then I went back to the failed run.</p>
+  <p>Availability for last night was zero. The inventory sync created and recounted room inventory starting from the property's calendar date. After midnight that is tomorrow, so a room type added for the test had no inventory row for last night. Nothing was sold out; the night just did not exist.</p>
+
+  <h2>The second gap</h2>
+  <p>Fixing the sync was not enough. Reservations keeps its own copy of the business date, filled from an event that FrontDesk publishes when the night audit advances the day. Before a property's first night audit, there is no such event, so the copy is empty. In that case Reservations fell back to the calendar date, which is exactly the bug again.</p>
+  <p>A new hotel, on its first night, would have hit it at 00:01.</p>
+
+  <h2>The fix</h2>
+  <p>Two changes, both small.</p>
+  <ul>
+    <li><strong>One place computes “today”.</strong> <code>PropertyScope.TodayAsync</code> returns the local copy of the business date. It uses the calendar date only before FrontDesk has opened any business day for that property. The inventory sync now asks it, instead of reading the clock.</li>
+    <li><strong>A new event, <code>frontdesk.business-day-started</code>.</strong> FrontDesk publishes it in the same unit of work in which it first opens a property's business day. Reservations, Billing, Housekeeping and Maintenance keep it as the first value of their copies, and only ever move them forward.</li>
+  </ul>
+  <p>Rooms and room types added in that hour after midnight are now sold for last night too. After the night audit, the new business date holds.</p>
+
+  <h2>How I proved it</h2>
+  <p>The main test runs the whole host on a fake clock. A first check-in opens the business day and publishes the new event; Reservations stores its copy. Then the clock moves to 02:00 the next calendar day. Availability, a phone booking and a walk-in all succeed for the business date. After the night audit, the same booking for last night is refused as an arrival in the past, and the walk-in goes to the new date. A second test adds a room type after midnight and sells it for the business date.</p>
+  <p>Then I tried to break it, on two throwaway branches:</p>
+  <ul>
+    <li><code>break/business-date</code>: no new event, inventory from the calendar date. Both new tests failed, and nothing else did.</li>
+    <li><code>break/business-date-consumer</code>: the event is published, but Reservations ignores it. Only the 02:00 test failed. Reservations' copy of the business date stayed empty: expected 2030-06-12, actual null.</li>
+  </ul>
+  <p>Each break failed the test written for it, and only that test. That is how I know the tests check the fix and not something next to it. The fix shipped as v0.4.1, and the midnight entry came off the flaky list.</p>
+  <p class="links"><a href="https://github.com/meryemcilingir/tonoz/pull/134">Pull request #134</a><a href="https://github.com/meryemcilingir/tonoz/releases/tag/v0.4.1">Release v0.4.1</a></p>
+  </div>
+  <a class="back" href="../#tonoz">← Back to Tonoz</a>
+</article>
+</main>
+<footer class="grid"><p class="label">© 2026 Meryem Çilingir</p></footer>
+</body>
+</html>

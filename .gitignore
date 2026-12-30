@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.claude/
+portfolio-prompt.md
+assets/tonoz-30s-16x9_1.mp4

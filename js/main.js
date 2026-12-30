@@ -120,7 +120,7 @@ onEnter($('.about-text'), () => G.to(['.about-text', '.about-stack'], { opacity:
 
 /* ── project panels: media reveal + text on enter; pinned with a slow parallax on desktop ── */
 $$('.panel').forEach(p => {
-  const media = $('[data-reveal-media]', p), v = $('video', p), bits = $$('.mono:not(.wake), .actions', p);
+  const media = $('[data-reveal-media]', p), v = $('video', p), bits = $$('.mono:not(.wake), .features li, .actions', p);
   G.set(media, { clipPath: 'inset(100% 0% 0% 0%)' }); G.set(v, { scale: 1.15 }); G.set(bits, { opacity: 0, y: 14 });
   onEnter(media, () => {
     G.to(media, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: EXPO });

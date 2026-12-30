@@ -94,6 +94,8 @@ h1,h2,h3,h4,p{margin:0}
 .panel-text .title{margin-top:.75rem}
 .panel-line{font-size:clamp(1.25rem,1rem + 1vw,1.75rem);line-height:1.3;letter-spacing:-.02em;max-width:30ch;margin-top:1.25rem}
 .stack{margin-top:1.5rem}
+.features{list-style:none;margin:1.75rem 0 0;padding:0;max-width:44ch;border-top:1px solid var(--line)}
+.features li{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.4;color:#C9C8CF}
 .odo{margin-top:2rem;font-weight:600;font-size:clamp(2.25rem,5vw,5rem);line-height:1;letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em}
 .odo .unit{font-weight:400;font-size:.36em;letter-spacing:0;color:var(--muted)}
 .odo .accent{color:var(--amber)}
@@ -159,7 +161,6 @@ html.motion .gallery-track{overflow:visible;scroll-snap-type:none}
 .contact-mail a{position:relative;display:inline-block;border-bottom:2px solid var(--line);padding-bottom:.15em}
 .contact-mail .fill{position:absolute;left:0;top:0;color:var(--amber);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease);pointer-events:none}
 .contact-mail a:hover .fill,.contact-mail a:focus-visible .fill{clip-path:inset(0 0 0 0)}
-.contact .panel-line{margin-top:2rem;max-width:46ch}
 .contact-links{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin:3rem 0 0;padding:0;font:400 .875rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .contact-links a{display:inline-block;padding:.6rem 0;border-bottom:1px solid var(--line);transition:color .3s var(--ease),border-color .3s var(--ease)}
 .contact-links a:hover{color:var(--amber);border-color:var(--amber)}

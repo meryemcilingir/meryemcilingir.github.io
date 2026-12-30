@@ -9,25 +9,26 @@
 <title>Midnight bookings: when “today” means last night · Meryem Çilingir</title>
 <meta name="description" content="After midnight, a hotel walk-in belongs to the business date, not the calendar date. How a CI run that crossed midnight found the bug in Tonoz, and how I proved the fix.">
 <link rel="canonical" href="https://meryemcilingir.github.io/writing/midnight-bookings.html">
-<meta name="theme-color" content="#F5F0E6">
+<meta name="theme-color" content="#0C0C10">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Midnight bookings: when “today” means last night">
 <meta property="og:description" content="After midnight, a walk-in belongs to the hotel's business date, not the calendar date.">
 <meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/source-serif-4-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css">
+<link rel="preload" href="../fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/longform.css">
+<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('curtain')){h.classList.add('curtain-in');sessionStorage.removeItem('curtain')}}catch(e){}})(document.documentElement)</script>
 <script src="../js/site.js" defer></script>
+<script src="../js/nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 <header><p class="draft-banner">Draft · not published yet</p></header>
 <main id="main" class="article">
 <article class="grid" aria-labelledby="t">
-  <p class="margin"><span class="sec-no">Writing</span>Tonoz v0.4.1<br>29 Dec 2026</p>
+  <p class="mono kicker">Writing · Tonoz v0.4.1 · 29 Dec 2026</p>
   <h1 id="t">Midnight bookings: when “today” means last night</h1>
   <p class="lead">After midnight, a walk-in belongs to the hotel's business date, not the calendar date. A CI run that crossed midnight found the place where Tonoz got this wrong.</p>
 
@@ -85,7 +86,40 @@
   <p>Each break failed the test written for it, and only that test. That is how I know the tests check the fix and not something next to it. The fix shipped as v0.4.1, and the midnight entry came off the flaky list.</p>
   <p class="links"><a href="https://github.com/meryemcilingir/tonoz/pull/134">Pull request #134</a><a href="https://github.com/meryemcilingir/tonoz/releases/tag/v0.4.1">Release v0.4.1</a></p>
   </div>
-  <a class="back" href="../#tonoz">← Back to Tonoz</a>
+  <section class="part appendix" aria-labelledby="ax">
+    <h2 id="ax">Appendix: why the event cannot get lost</h2>
+    <p>The fix added one event, <code>frontdesk.business-day-started</code>. It travels like every other event in Tonoz: written to the module's outbox in the same transaction as the change, delivered by a dispatcher, and handled once by each consumer's inbox.</p>
+  </section>
+  <figure class="fig ob breakout" id="ob" data-step="4" data-reveal aria-labelledby="ob-cap">
+    <div class="flow">
+      <div class="mod">
+        <b>FrontDesk module</b>
+        <div class="row"><span>stays</span><span class="bar"><span>stay 204 · checked out</span></span></div>
+        <div class="row"><span>outbox</span><span class="bar"><span>stay-checked-out</span></span></div>
+        <div class="tx">one transaction: both rows, or neither</div>
+        <p class="state" data-out>outbox: sent</p>
+      </div>
+      <div class="pipe" aria-hidden="true">
+        <span>dispatcher</span>
+        <div class="lane"><span class="evt"></span></div>
+        <span data-pipe>running</span>
+      </div>
+      <div class="mod">
+        <b>Housekeeping module</b>
+        <div class="row"><span>inbox</span><span class="bar"><span>stay-checked-out · seen</span></span></div>
+        <div class="row"><span>rooms</span><span class="bar"><span>room 204 · dirty, task</span></span></div>
+        <div class="tx">the inbox keeps the event id: handled once</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" type="button" data-replay hidden>Check out again</button>
+      <button class="btn primary" type="button" data-crash hidden>Crash here, between save and send</button>
+      <button class="btn primary" type="button" data-restart hidden>Restart the process</button>
+    </div>
+    <p class="result" data-result aria-live="polite">The stay and its event were saved together. The dispatcher delivered the event, and Housekeeping handled it once.</p>
+    <figcaption id="ob-cap"><b>Fig. 1.2</b> If the process dies after the save, the event is still in the outbox, so nothing is lost. The inbox remembers what it handled, so nothing runs twice. No message broker: a table, a dispatcher and idempotent handlers.</figcaption>
+  </figure>
+  <a class="back" href="../work/tonoz.html">← Back to the Tonoz case study</a>
 </article>
 </main>
 <footer class="grid"><p class="label">© 2026 Meryem Çilingir</p></footer>

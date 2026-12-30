@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>og-image source</title>
 <meta name="robots" content="noindex">
-<!-- Source of og-image.png (1200×630). Re-render: see README.md → "Open Graph image". -->
-<link rel="stylesheet" href="css/site.css">
+<!-- Source of og-image.png (1200×630). Re-render: README.md → "Open Graph image". -->
+<link rel="stylesheet" href="css/main.css">
 <style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-.og{box-sizing:border-box;width:1200px;height:630px;padding:72px 96px;display:flex;flex-direction:column}
-.og svg{width:210px;margin-left:-6px}
-.og h1{font-size:84px;margin-top:20px}
-.og .label{font-size:18px;margin-top:14px}
-.og .lead{font-size:30px;margin-top:22px}
-.og .ledger{margin-top:auto;font-size:21px;padding-top:22px}
-.og .ledger b{font-size:24px}
+.og{position:relative;width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.og img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.og::after{content:"";position:absolute;inset:0;background:rgba(12,12,16,.35)}
+.og>*:not(img){position:relative;z-index:1}
+.og h1{font-weight:600;font-size:150px;line-height:.86;letter-spacing:-.055em}
+.og p.l{font-size:32px;letter-spacing:-.02em;margin-top:26px}
+.og .mono{font-size:16px;margin-top:22px;color:#B9B8C0}
+.og .mono b{color:#E4A85B;font-weight:400}
 </style></head>
 <body><div class="og">
-<svg viewBox="0 0 240 128" aria-hidden="true"><path class="ln" d="M30 127V110a90 90 0 0 1 180 0v17"/><path class="ln" style="stroke:#8A4B2A" d="M48 127V110a72 72 0 0 1 144 0v17"/><path class="ln" d="M0 127.5h240"/></svg>
-<h1>Meryem Çilingir</h1>
-<p class="label">Full-stack Developer · .NET, Angular, PostgreSQL</p>
-<p class="lead">I build B2B SaaS that has to be correct, not just work.</p>
-<p class="ledger"><b>228</b> isolation checks <span class="sep">·</span> <b>0</b> leaks <span class="sep">·</span> <b>1,300+</b> tests <span class="sep">·</span> <b>35</b> decision records</p>
+<img src="assets/aura-poster.webp" alt="">
+<h1>Meryem<br>Çilingir</h1>
+<p class="l">Full-stack developer. I build SaaS that has to be correct, and websites that <em>move</em>.</p>
+<p class="mono"><b>228</b> isolation checks · <b>0</b> leaks · <b>1,300+</b> tests · <b>35</b> decision records</p>
 </div></body></html>

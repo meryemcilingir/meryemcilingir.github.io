@@ -64,19 +64,23 @@ h1,h2,h3,h4,p{margin:0}
 .round:hover{background:var(--amber);border-color:var(--amber);color:var(--bg)}
 @media (max-width:899px){.round{width:96px;height:96px;margin:-48px 0 0 -48px;font-size:.8125rem}.round span{padding:0 .9rem}}
 
-/* ── hero (static layout: text, then a framed showreel) ── */
-.hero{padding:clamp(7rem,18vh,11rem) var(--pad) 0}
+/* ── hero (static layout: name over AURA, then a framed showreel) ── */
+.hero{padding-bottom:clamp(3rem,8vw,6rem)}
+.hero-top{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:7rem var(--pad) clamp(2.5rem,7vh,5rem);overflow:hidden}
+.aura{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;will-change:transform,opacity}
+.hero-top::after{content:"";position:absolute;inset:0;background:rgba(12,12,16,.32);z-index:1;pointer-events:none}
+.hero-text{position:relative;z-index:2}
 .hero-line{font-size:clamp(1.25rem,1rem + 1.2vw,2rem);line-height:1.25;letter-spacing:-.02em;max-width:34ch;margin-top:clamp(1.5rem,3vw,2.5rem)}
-.hero-meta{margin-top:1.25rem}
-.reel{position:relative;margin-top:clamp(3rem,8vw,6rem);aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:clamp(10px,1.5vw,22px)}
+.hero-meta{margin-top:1.25rem;color:#B9B8C0}
+.reel{position:relative;margin:clamp(3rem,8vw,6rem) var(--pad) 0;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:clamp(10px,1.5vw,22px)}
 .reel video{width:100%;height:100%;object-fit:cover}
-.reel::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:1}
+.reel-cap{margin:1.25rem var(--pad) 0}
 
-/* cinematic layout (desktop, JS + motion): showreel fills the screen behind the name */
+/* cinematic layout (desktop, JS + motion): AURA behind the name; the showreel fades in and scales into a frame */
 html.cine .hero{position:relative;height:100svh;padding:0;overflow:hidden}
-html.cine .reel{position:absolute;inset:0;margin:0;aspect-ratio:auto;border-radius:0;transform-origin:50% 50%;will-change:transform}
-html.cine .reel::after{opacity:var(--shade,.68)}
-html.cine .hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(2rem,6vh,4rem)}
+html.cine .hero-top{position:absolute;inset:0;min-height:0}
+html.cine .reel{position:absolute;inset:0;margin:0;aspect-ratio:auto;border-radius:0;transform-origin:50% 50%;will-change:transform,opacity;z-index:3;opacity:0}
+html.cine .reel-cap{position:absolute;left:0;right:0;bottom:3.2vh;margin:0;text-align:center;z-index:4;opacity:0}
 
 /* ── marquee ─────────────────────────────────────── */
 .marquee{overflow:hidden;padding:clamp(3rem,8vw,7rem) 0;white-space:nowrap;border-block:1px solid var(--line)}
@@ -102,6 +106,9 @@ html.cine .hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad
 .odo-col i b{display:block;height:1em;font-weight:600}
 @media (min-width:900px){
   .panel{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end}
+  .panel.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .panel.flip .panel-media{grid-column:1}
+  .panel.flip .panel-text{grid-column:2}
   .panel-media{grid-column:2;grid-row:1}
   .panel-text{grid-column:1;grid-row:1}
 }
@@ -127,11 +134,43 @@ html.motion .gallery-track{overflow:visible;scroll-snap-type:none}
   html.motion .gallery{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4.5rem 0 1rem}
 }
 
-/* ── end / let's talk ────────────────────────────── */
-.end{padding:clamp(6rem,16vh,12rem) var(--pad)}
+/* ── live demo wake-up note: shown on hover or focus, always on touch ── */
+.wake{margin-top:1rem;max-width:36ch}
+@media (hover:hover){
+  html.motion .wake{opacity:0;transform:translateY(-4px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  html.motion .panel-text:has(.tip:hover,.tip:focus-visible) .wake{opacity:1;transform:none}
+}
+
+/* ── how I work ──────────────────────────────────── */
+.how{padding:clamp(7rem,18vh,12rem) var(--pad)}
+.how-list{list-style:none;margin:2.5rem 0 0;padding:0;counter-reset:h}
+.how-list li{counter-increment:h;font-weight:600;font-size:clamp(2rem,5.2vw,5.5rem);line-height:1.02;letter-spacing:-.045em;max-width:18ch;padding:clamp(1.25rem,3vh,2.25rem) 0;border-top:1px solid var(--line)}
+.how-list li::before{content:"0" counter(h);display:block;font:400 .75rem var(--mono);letter-spacing:.08em;color:var(--amber);margin-bottom:.9rem}
+
+/* ── contact ─────────────────────────────────────── */
+.contact{padding:clamp(6rem,16vh,11rem) var(--pad) clamp(4rem,10vh,7rem)}
 .talk a{position:relative;display:inline-block}
 .talk .fill{position:absolute;left:0;top:0;white-space:nowrap;color:var(--amber);clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease);pointer-events:none}
 .talk a:hover .fill,.talk a:focus-visible .fill{clip-path:inset(0 0 0 0)}
+.contact .panel-line{margin-top:2rem}
+.contact-links{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin:3rem 0 0;padding:0;font:400 .875rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.contact-links a{display:inline-block;padding:.6rem 0;border-bottom:1px solid var(--line);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.contact-links a:hover{color:var(--amber);border-color:var(--amber)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding:2rem var(--pad);border-top:1px solid var(--line)}
+@media (max-width:599px){.bar nav a[href="#how"]{display:none}}
+
+/* ── page transitions: cross-document View Transitions, curtain fallback in js ── */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:.45s cubic-bezier(.7,0,.84,0) both vt-out}
+  ::view-transition-new(root){animation:.6s var(--ease) both vt-in}
+  html.curtain-in body::before{content:"";position:fixed;inset:0;z-index:185;background:var(--bg);animation:vt-lift .6s var(--ease) .05s forwards}
+}
+@keyframes vt-out{to{opacity:0;transform:translateY(-3vh)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(4vh)}}
+@keyframes vt-lift{to{transform:translateY(-100%)}}
+.curtain{position:fixed;inset:0;z-index:185;background:var(--bg);transform:translateY(100%);transition:transform .45s cubic-bezier(.7,0,.84,0)}
+.curtain.on{transform:none}
 
 /* ── cursor + grain ──────────────────────────────── */
 .cursor{display:none}

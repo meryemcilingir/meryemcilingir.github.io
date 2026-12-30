@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonoz, case study · Meryem Çilingir</title>
+<meta name="description" content="A multi-tenant hotel operations SaaS: three isolation layers, 228 checks and 0 leaks, 1,371 tests in CI.">
+<link rel="canonical" href="https://meryemcilingir.github.io/work/tonoz.html">
+<meta name="theme-color" content="#0C0C10">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tonoz, case study · Meryem Çilingir">
+<meta property="og:description" content="A multi-tenant hotel operations SaaS: three isolation layers, 228 checks and 0 leaks, 1,371 tests in CI.">
+<meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/longform.css">
+<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('curtain')){h.classList.add('curtain-in');sessionStorage.removeItem('curtain')}}catch(e){}})(document.documentElement)</script>
+<script src="../js/site.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-mark" href="../index.html" aria-label="MÇ, Meryem Çilingir, home">MÇ</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main id="main" class="grid">
+  <div class="case-head">
+    <p class="mono">№ 01 · Case study</p>
+    <h1 class="case-title">Tonoz</h1>
+    <p class="lead">A multi-tenant hotel operations SaaS. Many hotel groups share one system, and none of them may ever see another's <em>data</em>.</p>
+    <p class="stack">.NET 10 · ASP.NET Core · EF Core · PostgreSQL 18 · Angular · SignalR</p>
+    <p class="ledger"><span>Six releases</span><span class="sep" aria-hidden="true">·</span><span>v0.1.0 – v0.4.1</span><span class="sep" aria-hidden="true">·</span><span><data value="228" data-count>228</data> checks</span><span class="sep" aria-hidden="true">·</span><span><data value="0" data-count>0</data> leaks</span></p>
+  </div>
+
+  <div class="player breakout" data-player data-audio>
+    <video controls preload="none" playsinline poster="../assets/tonoz-30s-poster-open.webp" width="1920" height="1080" aria-label="Tonoz in 30 seconds">
+      <source src="../assets/tonoz-30s-16x9.mp4" type="video/mp4">
+    </video>
+    <button class="btn small sound" type="button" data-sound hidden>Sound on</button>
+  </div>
+  <p class="player-cap">Tonoz in 30 seconds.</p>
+
+  <section class="part" aria-labelledby="p1">
+    <h2 id="p1">Problem</h2>
+    <p>A hotel runs on small, urgent jobs: check-in, cleaning, guest requests, room service, the night audit. Tonoz runs them for many hotel groups at once, on one shared database. Two things must never happen. One hotel sees another hotel's guests. Or an event gets lost between two parts of the system, and a room is never cleaned.</p>
+  </section>
+
+  <section class="part" aria-labelledby="p2">
+    <h2 id="p2">What I built</h2>
+    <ul data-stagger data-reveal>
+      <li>A guest web app, opened from the QR card in the room, in English, Turkish, German, Russian and Arabic (right to left).</li>
+      <li>Guest requests with a deadline (SLA) per department, and escalation to the managers when a request runs late.</li>
+      <li>Room service with the EU allergens on every dish, a confirmation when a dish contains one of the guest's allergens, and a live kitchen display.</li>
+      <li>A staff app in English and Turkish, from 360 px phones to desktops.</li>
+      <li>One deployable with fourteen modules (a modular monolith). Modules share no tables; they talk through events.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="p3">
+    <h2 id="p3">Try to <em>leak</em> it</h2>
+    <p>Tenant isolation has three independent layers. Each one must refuse on its own, so a bug in one layer is not a leak. Try to get Hotel B's data.</p>
+  </section>
+  <figure class="fig iso breakout" id="iso" data-at="1" aria-labelledby="iso-cap">
+    <div class="track">
+      <div class="wire" aria-hidden="true"></div>
+      <div class="cell end"><span class="label">From</span><b>Hotel A</b><span>signed in, asks for Hotel B's ids</span></div>
+      <div class="cell stop" data-layer="1" data-msg="Refused at layer 1, the EF Core query filter. Every query only sees Hotel A's rows, so the answer is “not found”."><span class="label">Layer 1</span><b>EF Core query filter</b><span>Every query gets “tenant = Hotel A”.</span><span class="verdict">Refused</span></div>
+      <div class="cell" data-layer="2" data-msg="Layer 1 is off, as if someone forgot the filter. Refused at layer 2: PostgreSQL's row-level security policy returns no rows."><span class="label">Layer 2</span><b>PostgreSQL row-level security</b><span>The database's own policy, set per transaction.</span><span class="verdict">Refused</span></div>
+      <div class="cell" data-layer="3" data-msg="Layers 1 and 2 are off. Refused at layer 3: the app's database role cannot bypass or switch off row-level security, so the query fails."><span class="label">Layer 3</span><b>Separate database roles</b><span>The app's role owns nothing and cannot bypass RLS.</span><span class="verdict">Refused</span></div>
+      <div class="cell end" data-layer="4" data-msg="All three are off: Hotel B's rows reach Hotel A. This is why there are three."><span class="label">Target</span><b>Hotel B's rows</b><span class="verdict">Leaked</span></div>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="controls">
+      <button class="btn primary" type="button" data-send hidden>Send a request from Hotel A for Hotel B's data</button>
+      <fieldset data-switches hidden>
+        <legend>Simulate a bug: switch a layer off</legend>
+        <label class="switch"><input type="checkbox" role="switch" checked data-l="1"> Layer 1</label>
+        <label class="switch"><input type="checkbox" role="switch" checked data-l="2"> Layer 2</label>
+        <label class="switch"><input type="checkbox" role="switch" checked data-l="3"> Layer 3</label>
+      </fieldset>
+    </div>
+    <p class="result" data-result aria-live="polite">Refused at layer 1, the EF Core query filter. Every query only sees Hotel A's rows, so the answer is “not found”.</p>
+    <p class="tally" data-reveal>
+      <span><data class="num" value="228" data-count>228</data>checks</span>
+      <span><data class="num" value="185" data-count>185</data>endpoints</span>
+      <span><data class="num zero" value="0" data-count>0</data>leaks</span>
+    </p>
+    <blockquote>A check only counts if the request reached the code that must refuse it.</blockquote>
+    <figcaption id="iso-cap"><b>Fig. 1.1</b> The isolation suite calls every endpoint with Hotel A's session and Hotel B's ids, on every push. A validation error or a missing permission counts as a failed check, not as “no leak”. New endpoints are covered automatically.</figcaption>
+  </figure>
+  <section class="part" aria-labelledby="p4">
+    <h2 id="p4">Events that cannot get lost</h2>
+    <p>Modules never write to each other's tables. When a guest checks out, FrontDesk saves the stay and an event; Housekeeping reacts to the event. That event must never be lost, and never be handled twice.</p>
+    <p>The state change and its event commit in one transaction, through each module's own outbox; the consumer's inbox remembers what it handled. If the process dies after the save, the event is still in the outbox, so nothing is lost. No message broker: a table, a dispatcher and idempotent handlers.</p>
+  </section>
+
+  <section class="part" aria-labelledby="p5">
+    <h2 id="p5">Tests</h2>
+    <ul data-stagger data-reveal>
+      <li><strong>1,371 tests on the latest green run on main (29 Dec 2026): 1,096 backend, 189 frontend, 86 end-to-end.</strong></li>
+      <li>Backend tests run against real PostgreSQL in containers, not in-memory fakes. One fires 20 parallel bookings at the last free room: exactly one wins.</li>
+      <li>End-to-end tests run in random order with zero retries. A test that passes only in one order, or only on a second try, fails.</li>
+      <li>A separate workflow moves the CI runner's clock to month end, 31 December and the next EU daylight-saving change, and runs the backend there.</li>
+      <li>35 decision records (ADRs), each with the alternatives I rejected.</li>
+      <li>Docker images for amd64 and arm64. The arm64 image is started and checked before it is pushed.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="p6">
+    <h2 id="p6">AI concierge</h2>
+    <p>Guests can ask the hotel's concierge in their own language. It answers only from the hotel's knowledge base, the menu and the guest's bill. Anything that would change something becomes a card the guest must confirm. When it cannot answer, it hands over to reception; emergency words skip the AI entirely. Before any AI sees a message, names, e-mail addresses, phone numbers, bank account numbers and addresses are replaced.</p>
+    <p class="ledger" data-reveal><span><data value="34" data-count>34</data> prompt-injection tests</span><span class="sep" aria-hidden="true">·</span><span><data value="26" data-count>26</data> golden Q&amp;A checks</span><span class="sep" aria-hidden="true">·</span><span>on every change</span></p>
+    <p class="small soft">The demo uses a simulated provider, so no real AI is called.</p>
+  </section>
+
+  <section class="part" aria-labelledby="p7">
+    <h2 id="p7">Automation</h2>
+    <p>Managers write rules as sentences, such as “when a VIP checks in, ask for welcome amenities”, and test them on the last 30 days before switching them on.</p>
+  </section>
+  <div class="card breakout" data-loop="view">
+    <div class="media">
+      <img src="../assets/tonoz-automation-poster.webp" alt="Tonoz rule editor: when a VIP guest checks in, create a guest request for welcome amenities; tested on the last 30 days first" width="800" height="450" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/tonoz-automation.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+
+  <section class="part" aria-labelledby="p8">
+    <h2 id="p8">Results</h2>
+    <ul data-stagger data-reveal>
+      <li>Six tagged releases, v0.1.0 to v0.4.1, each with a changelog and container images.</li>
+      <li>228 isolation checks across 185 endpoints, 0 leaks on the last push.</li>
+      <li>1,371 tests green on main.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="p9">
+    <h2 id="p9">Full walkthrough</h2>
+  </section>
+  <div class="player breakout">
+    <video controls preload="none" playsinline poster="../assets/tonoz-walkthrough-poster.webp" width="1280" height="720" aria-label="Tonoz full walkthrough, 91 seconds, no sound">
+      <source src="../assets/tonoz-walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="../assets/tonoz-walkthrough.en.vtt" srclang="en" label="English" default>
+    </video>
+  </div>
+  <p class="player-cap">91 s · no sound · captions in English</p>
+
+  <p class="links">
+    <a data-link="tonoz-repo" href="https://github.com/meryemcilingir/tonoz">GitHub: tonoz</a>
+    <a data-link="tonoz-rel" href="https://github.com/meryemcilingir/tonoz/releases">Releases</a>
+    <span class="soft">Live demo coming soon</span>
+  </p>
+</main>
+<nav class="next-nav" aria-label="Next case study"><a class="next" href="adaptif.html"><span class="mono">Next case study</span><b><span data-name="product2">Adaptif</span> →</b></a></nav>
+<footer class="foot"><p class="mono">© 2026 Meryem Çilingir</p><p class="mono"><a href="../index.html">← Back to the home page</a></p></footer>
+</body>
+</html>

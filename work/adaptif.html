@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptif, case study · Meryem Çilingir</title>
+<meta name="description" content="An adaptive learning platform with six roles, a question review workflow and exam blueprints. Angular 21, NestJS, Prisma, PostgreSQL.">
+<link rel="canonical" href="https://meryemcilingir.github.io/work/adaptif.html">
+<meta name="theme-color" content="#0C0C10">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adaptif, case study · Meryem Çilingir">
+<meta property="og:description" content="An adaptive learning platform with six roles, a question review workflow and exam blueprints. Angular 21, NestJS, Prisma, PostgreSQL.">
+<meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/longform.css">
+<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('curtain')){h.classList.add('curtain-in');sessionStorage.removeItem('curtain')}}catch(e){}})(document.documentElement)</script>
+<script src="../js/site.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-mark" href="../index.html" aria-label="MÇ, Meryem Çilingir, home">MÇ</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main id="main" class="grid">
+  <div class="case-head">
+    <p class="mono">№ 02 · Case study</p>
+    <h1 class="case-title"><span data-name="product2">Adaptif</span></h1>
+    <p class="lead">An adaptive learning platform for schools and training providers. Exams are built from learning outcomes, not picked at <em>random</em>.</p>
+    <p class="stack">Angular 21 · NestJS · Prisma · PostgreSQL · JWT</p>
+    <p class="ledger"><span><data value="6" data-count>6</data> roles</span><span class="sep" aria-hidden="true">·</span><span><data value="9" data-count>9</data> versioned migrations</span><span class="sep" aria-hidden="true">·</span><span>English and Turkish</span></p>
+  </div>
+
+  <div class="player breakout" data-player data-audio>
+    <video controls preload="none" playsinline poster="../assets/adaptive-education-cover.webp" width="1920" height="1080" aria-label="Product video, 40 seconds: music and sound effects, no narration">
+      <source src="../assets/adaptive-education-40s-16x9.mp4" type="video/mp4">
+    </video>
+    <button class="btn small sound" type="button" data-sound hidden>Sound on</button>
+  </div>
+  <p class="player-cap"><span data-name="product2">Adaptif</span> in 40 seconds. <span data-link="adaptif-video-note">Shown as adaptive-education in the video.</span></p>
+
+  <section class="part" aria-labelledby="a1">
+    <h2 id="a1">What I built</h2>
+    <ul data-stagger data-reveal>
+      <li>Six roles: platform administrator, program manager, instructor, assessment specialist, student and observer. Sign-in with JWT; roles, permissions and data scope are checked on the server, not only hidden in the interface.</li>
+      <li>A question bank with versions and a review workflow (below).</li>
+      <li>Exam blueprints that pick questions by learning outcome and difficulty.</li>
+      <li>A timed exam player with autosave. If the connection drops, answers stay on the device and are sent on reconnect.</li>
+      <li>Analytics for each role: mastery heatmap, item analysis, cohort trends.</li>
+      <li>The interface in English and Turkish.</li>
+      <li>Docker; the demo runs on Render with a Neon PostgreSQL database; nine versioned Prisma migrations.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="a2">
+    <h2 id="a2">The question <em>workflow</em></h2>
+    <p>A question cannot reach an exam until someone other than its author has approved it. Only two of the six roles can move a question at all. Pick a state to see who can move it, and where.</p>
+  </section>
+  <figure class="fig sm breakout" id="sm" aria-labelledby="sm-cap">
+    <div class="machine draw" data-reveal>
+      <svg class="edges" aria-hidden="true" focusable="false">
+        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="none" stroke="context-stroke"/></marker></defs>
+        <rect class="review-box" x="26.6%" y="5%" width="46.8%" height="78%"/>
+        <text x="27.6%" y="11%">REVIEW</text>
+        <line class="ln on" pathLength="1" style="--i:0" data-from="draft" data-to="under" x1="20.6%" y1="22%" x2="28.6%" y2="22%" marker-end="url(#ah)"/>
+        <text x="23.6%" y="17%" text-anchor="middle">submit</text>
+        <line class="ln" pathLength="1" style="--i:1" data-from="under revision approved" data-to="draft" x1="26.6%" y1="29%" x2="20.6%" y2="29%" marker-end="url(#ah)"/>
+        <text x="23.6%" y="38%" text-anchor="middle">withdraw</text>
+        <line class="ln" pathLength="1" style="--i:2" data-from="under" data-to="approved" x1="46.2%" y1="25%" x2="53.8%" y2="25%" marker-end="url(#ah)"/>
+        <text x="50%" y="19.5%" text-anchor="middle">approve</text>
+        <line class="ln" pathLength="1" style="--i:3" data-from="under" data-to="revision" x1="37%" y1="32.8%" x2="41%" y2="59.4%" marker-end="url(#ah)"/>
+        <text x="37.4%" y="45%" text-anchor="end">revise or reject</text>
+        <text x="37.4%" y="50.5%" text-anchor="end">reason required</text>
+        <line class="ln" pathLength="1" style="--i:4" data-from="revision" data-to="under" x1="46%" y1="59.4%" x2="42.5%" y2="32.8%" marker-end="url(#ah)"/>
+        <text x="45.8%" y="47%">resubmit</text>
+        <line class="ln" pathLength="1" style="--i:5" data-from="approved" data-to="published" x1="71.4%" y1="25%" x2="79.2%" y2="25%" marker-end="url(#ah)"/>
+        <text x="76.3%" y="19.5%" text-anchor="middle">publish</text>
+        <line class="ln" pathLength="1" style="--i:6" data-from="published" data-to="archived" x1="88%" y1="32.8%" x2="88%" y2="59.4%" marker-end="url(#ah)"/>
+        <text x="89.5%" y="47%">archive</text>
+        <line class="ln" pathLength="1" style="--i:7" data-from="archived" x1="88%" y1="74.8%" x2="88%" y2="90%"/>
+        <line class="ln" pathLength="1" style="--i:8" data-from="archived" x1="88%" y1="90%" x2="11.9%" y2="90%"/>
+        <line class="ln" pathLength="1" style="--i:9" data-from="archived" data-to="draft" x1="11.9%" y1="90%" x2="11.9%" y2="32.8%" marker-end="url(#ah)"/>
+        <text x="50%" y="97%" text-anchor="middle">restore: back to Draft, never straight to Published</text>
+      </svg>
+      <button class="state-btn s-draft" type="button" data-s="draft" aria-pressed="true">Draft</button>
+      <button class="state-btn s-under" type="button" data-s="under" aria-pressed="false">Under review</button>
+      <button class="state-btn s-approved" type="button" data-s="approved" aria-pressed="false">Approved</button>
+      <button class="state-btn s-published" type="button" data-s="published" aria-pressed="false">Published</button>
+      <button class="state-btn s-revision" type="button" data-s="revision" aria-pressed="false">Revision requested</button>
+      <button class="state-btn s-archived" type="button" data-s="archived" aria-pressed="false">Archived</button>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div data-pane="draft">
+        <h3>Draft</h3>
+        <ul><li><span class="who">Instructor</span> → Under review. Only a draft can be submitted.</li></ul>
+      </div>
+      <div data-pane="under" hidden>
+        <h3>Under review</h3>
+        <ul>
+          <li><span class="who">Assessment specialist</span> → Approved.</li>
+          <li><span class="who">Assessment specialist</span> → Revision requested, to ask for changes or to reject. A reason is required either way; there is no separate “Rejected” state.</li>
+          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
+        </ul>
+      </div>
+      <div data-pane="revision" hidden>
+        <h3>Revision requested</h3>
+        <ul>
+          <li><span class="who">Instructor</span> → Under review, after fixing what the reason asked for.</li>
+          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
+        </ul>
+      </div>
+      <div data-pane="approved" hidden>
+        <h3>Approved</h3>
+        <ul>
+          <li><span class="who">Assessment specialist</span> → Published, only if the answer is valid for the question type and the question is linked to at least one learning outcome.</li>
+          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
+        </ul>
+      </div>
+      <div data-pane="published" hidden>
+        <h3>Published</h3>
+        <ul><li><span class="who">Assessment specialist</span> → Archived. A published question cannot be deleted; it is archived first.</li></ul>
+      </div>
+      <div data-pane="archived" hidden>
+        <h3>Archived</h3>
+        <ul><li><span class="who">Assessment specialist</span> → Draft. Never straight back to Published: it goes through review again.</li></ul>
+      </div>
+    </div>
+
+    <p class="roles">
+      <span class="can"><b>Instructor</b> writes, submits, resubmits</span>
+      <span class="can"><b>Assessment specialist</b> decides, publishes, archives</span>
+      <span><b>Platform administrator</b>, <b>program manager</b>, <b>student</b>, <b>observer</b>: cannot open the question bank</span>
+    </p>
+
+    <details>
+      <summary>All transitions, as in the code</summary>
+      <table>
+        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Who</th><th scope="col">Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Draft</td><td>Under review</td><td>Instructor</td><td>only from Draft</td></tr>
+          <tr><td>Under review</td><td>Approved</td><td>Assessment specialist</td><td></td></tr>
+          <tr><td>Under review</td><td>Revision requested</td><td>Assessment specialist</td><td>reason required (revise or reject)</td></tr>
+          <tr><td>Revision requested</td><td>Under review</td><td>Instructor</td><td>resubmit</td></tr>
+          <tr><td>Approved</td><td>Published</td><td>Assessment specialist</td><td>valid answer, at least one learning outcome</td></tr>
+          <tr><td>Any review status</td><td>Draft</td><td>Assessment specialist</td><td>withdraw</td></tr>
+          <tr><td>Published</td><td>Archived</td><td>Assessment specialist</td><td></td></tr>
+          <tr><td>Archived</td><td>Draft</td><td>Assessment specialist</td><td>never straight to Published</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <figcaption id="sm-cap"><b>Fig. 2.1</b> The rules live in plain functions shared by the server and the interface, so the two cannot drift apart. Two assessment specialists cannot decide on the same question at once: the write checks the version and answers 409.</figcaption>
+  </figure>
+  <div class="btns">
+    <a class="btn primary" data-link="adaptif-demo" href="https://adaptif-web.onrender.com">Live demo</a>
+    <a class="btn" data-link="adaptif-repo" href="https://github.com/meryemcilingir/Adaptif-Egitim">GitHub</a>
+  </div>
+  <p class="small soft">One click to try any role. Free tier, may take 30–60 s to wake up.</p>
+</main>
+<nav class="next-nav" aria-label="Next case study"><a class="next" href="tonoz.html"><span class="mono">Next case study</span><b>Tonoz →</b></a></nav>
+<footer class="foot"><p class="mono">© 2026 Meryem Çilingir</p><p class="mono"><a href="../index.html">← Back to the home page</a></p></footer>
+</body>
+</html>

@@ -4,523 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  ╔══ SITE CONFIG ════════════════════════════════════════════════════════════════════════╗
-  ║ Every link and the second product's name live here. Each use in the page carries the  ║
-  ║ data-link / data-name key below: change a value with one search-and-replace of the    ║
-  ║ old value (README.md → "Changing a link").                                            ║
-  ║                                                                                       ║
-  ║ data-link="email"        mailto:meryemcilingir.dev@gmail.com                           ║
-  ║ data-link="github"       https://github.com/meryemcilingir                             ║
-  ║ data-link="linkedin"     https://www.linkedin.com/in/meryem-%C3%A7ilingir/             ║
-  ║ data-link="cv"           assets/Meryem-Cilingir-CV.pdf                                  ║
-  ║ data-link="tonoz-repo"   https://github.com/meryemcilingir/tonoz                       ║
-  ║ data-link="tonoz-rel"    https://github.com/meryemcilingir/tonoz/releases              ║
-  ║ data-link="adaptif-demo" https://adaptif-web.onrender.com                              ║
-  ║ data-link="adaptif-repo" https://github.com/meryemcilingir/Adaptif-Egitim              ║
-  ║ data-link="fiverr"       TODO Meryem: Fiverr URL (the link stays hidden until set)     ║
-  ║ data-link="offscript"    https://offscript-eosin.vercel.app                            ║
-  ║ data-link="adaptif-video-note"  the "Shown as adaptive-education" line (delete it)     ║
-  ║ data-name="product2"     Adaptif   (replace ">Adaptif<" in data-name spans)            ║
-  ╚═══════════════════════════════════════════════════════════════════════════════════════╝
+  ╔══ SITE CONFIG ═══════════════════════════════════════════════════════════════════╗
+  ║ Each use in the page carries the key below. Change a value with one             ║
+  ║ search-and-replace of the old value (README.md → "Changing a link").            ║
+  ║ data-link="email"        mailto:meryemcilingir.dev@gmail.com                      ║
+  ║ data-link="github"       https://github.com/meryemcilingir                        ║
+  ║ data-link="linkedin"     https://www.linkedin.com/in/meryem-%C3%A7ilingir/        ║
+  ║ data-link="cv"           assets/Meryem-Cilingir-CV.pdf                             ║
+  ║ data-link="tonoz-repo"   https://github.com/meryemcilingir/tonoz                  ║
+  ║ data-link="fiverr"       TODO Meryem: Fiverr URL (hidden until set)               ║
+  ╚══════════════════════════════════════════════════════════════════════════════════╝
 -->
-<title>Meryem Çilingir · Full-stack Developer (.NET, Angular, PostgreSQL)</title>
-<meta name="description" content="I build B2B SaaS that has to be correct, not just work. Case studies: Tonoz, a multi-tenant hotel operations platform, and Adaptif, an adaptive learning platform.">
+<title>Meryem Çilingir · Full-stack Developer</title>
+<meta name="description" content="Full-stack developer. I build SaaS that has to be correct, and websites that move. .NET, Angular, PostgreSQL.">
 <link rel="canonical" href="https://meryemcilingir.github.io/">
-<meta name="theme-color" content="#F5F0E6">
+<meta name="theme-color" content="#0C0C10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meryemcilingir.github.io/">
 <meta property="og:title" content="Meryem Çilingir · Full-stack Developer">
-<meta property="og:description" content="I build B2B SaaS that has to be correct, not just work. .NET, Angular, PostgreSQL.">
+<meta property="og:description" content="I build SaaS that has to be correct, and websites that move.">
 <meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meryem Çilingir, Full-stack Developer. 228 isolation checks, 0 leaks, 1,300+ tests, 35 decision records.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/source-serif-4-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<script src="js/site.js" defer></script>
+<link rel="preload" href="fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<script>(function(h){h.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen'))h.classList.add('intro-pending')}catch(e){}})(document.documentElement)</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="arch" viewBox="0 0 120 70"><path class="ln" pathLength="1" d="M10 66V58a50 50 0 0 1 100 0v8"/><path class="ln" pathLength="1" d="M22 66V58a38 38 0 0 1 76 0v8"/><path class="ln" pathLength="1" d="M0 66.5h120"/></symbol>
-</svg>
+<header class="bar">
+  <a class="bar-mark" href="#main" aria-label="MÇ, Meryem Çilingir, back to top">MÇ</a>
+  <nav aria-label="Main">
+    <a href="#work" data-magnetic>Work</a>
+    <a data-link="email" href="mailto:meryemcilingir.dev@gmail.com" data-magnetic>Email</a>
+  </nav>
+</header>
 
 <main id="main">
 
-<!-- ══ HERO ═══════════════════════════════════════════════════════════ -->
-<section class="grid hero" data-reveal aria-labelledby="name">
-  <svg class="arch draw" viewBox="0 0 240 128" aria-hidden="true" focusable="false">
-    <path class="ln" pathLength="1" style="--i:0" d="M30 127V110a90 90 0 0 1 180 0v17"/>
-    <path class="ln inner" pathLength="1" style="--i:4" d="M48 127V110a72 72 0 0 1 144 0v17"/>
-    <path class="ln" pathLength="1" style="--i:8" d="M0 127.5h240"/>
-  </svg>
-  <h1 id="name">Meryem Çilingir</h1>
-  <p class="label role">Full-stack Developer · .NET, Angular, PostgreSQL</p>
-  <p class="lead">I build B2B SaaS that has to be correct, not just work.</p>
-  <div class="btns">
-    <a class="btn primary" href="#tonoz">View work</a>
-    <a class="btn" data-link="cv" href="assets/Meryem-Cilingir-CV.pdf" download>Download CV <span class="sr">(PDF)</span></a>
-    <a class="btn" data-link="email" href="mailto:meryemcilingir.dev@gmail.com">Email</a>
+<!-- ══ HERO + SHOWREEL ═════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="name">
+  <div class="hero-text">
+    <h1 id="name" class="display" data-split><span class="line-a">Meryem</span> <span class="line-b">Çilingir</span></h1>
+    <p class="hero-line" data-split>Full-stack developer. I build SaaS that has to be correct, and websites that <em>move</em>.</p>
+    <p class="mono hero-meta">Türkiye, UTC+3 · Open to remote roles and contract work in the EU/UK</p>
   </div>
-  <p class="small soft where">Based in Türkiye (UTC+3) · Open to remote roles and contract work in the EU/UK</p>
-  <p class="ledger">
-    <span><data value="228" data-count>228</data> isolation checks</span><span class="sep" aria-hidden="true">·</span><span><data value="0" data-count>0</data> leaks</span><span class="sep" aria-hidden="true">·</span><span><data value="1300" data-count>1,300+</data> tests</span><span class="sep" aria-hidden="true">·</span><span><data value="35" data-count>35</data> decision records</span>
-  </p>
-</section>
-
-<!-- ══ SHOWREEL ═══════════════════════════════════════════════════════ -->
-<section class="grid" aria-labelledby="reel-h">
-  <p class="margin">Showreel<br>49 s · sound</p>
-  <h2 id="reel-h" class="sr">Showreel</h2>
-  <div class="player breakout" data-player data-audio>
-    <video controls preload="none" playsinline poster="assets/showreel-cover.webp" width="1920" height="1080" aria-label="Showreel, 49 seconds: music and sound effects, no narration">
+  <div class="reel" data-cursor="Play">
+    <video class="reel-video" controls preload="none" playsinline poster="assets/showreel-cover.webp" width="1920" height="1080"
+      data-loop="assets/showreel-loop.mp4" aria-label="Showreel, 49 seconds: music and sound effects, no narration">
       <source src="assets/showreel-16x9.mp4" type="video/mp4">
     </video>
-    <button class="btn small sound" type="button" data-sound hidden>Sound on</button>
+    <button class="round" type="button" data-sound hidden><span>Play with sound</span></button>
   </div>
-  <p class="player-cap">Two SaaS products, brand websites and 3D product pages, all designed and built by me.</p>
 </section>
 
-<!-- ══ CASE STUDY: copy this <article> to add a project (README.md → "Case study") ═══ -->
-<article class="grid case" id="tonoz" aria-labelledby="tonoz-h">
-  <p class="margin"><span class="sec-no">№ 01</span>v0.1.0 – v0.4.1<br>six releases</p>
-  <h2 id="tonoz-h">Tonoz</h2>
-  <p class="lead">A multi-tenant hotel operations SaaS. Many hotel groups share one system, and none of them may ever see another's data.</p>
-  <p class="stack">.NET 10 · ASP.NET Core · EF Core · PostgreSQL 18 · Angular · SignalR</p>
+<!-- ══ STACK MARQUEE ═══════════════════════════════════════════════ -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>.NET · Angular · PostgreSQL · NestJS · Next.js · Three.js · GSAP · Astro · </span><span>.NET · Angular · PostgreSQL · NestJS · Next.js · Three.js · GSAP · Astro · </span>
+</div></div>
+<p class="sr">Stack: .NET, Angular, PostgreSQL, NestJS, Next.js, Three.js, GSAP, Astro.</p>
 
-  <div class="player breakout" data-player data-audio>
-    <video controls preload="none" playsinline poster="assets/tonoz-30s-poster-open.webp" width="1920" height="1080" aria-label="Tonoz in 30 seconds">
-      <source src="assets/tonoz-30s-16x9.mp4" type="video/mp4">
+<!-- ══ WORK ════════════════════════════════════════════════════════ -->
+<h2 class="sr" id="work">Selected work</h2>
+
+<!-- Project panel: copy this <section> for a new project (README.md → "Project panel") -->
+<section class="panel" id="tonoz" aria-labelledby="tonoz-h">
+  <div class="panel-media" data-reveal-media data-cursor="View">
+    <video muted loop playsinline controls preload="none" poster="assets/tonoz-30s-poster-open.webp" width="1920" height="1080"
+      aria-label="Tonoz in 30 seconds, playing without sound">
+      <source src="assets/tonoz-30s-loop.mp4" type="video/mp4">
     </video>
-    <button class="btn small sound" type="button" data-sound hidden>Sound on</button>
   </div>
-  <p class="player-cap">Tonoz in 30 seconds.</p>
-
-  <h3>Problem</h3>
-  <p>A hotel runs on small, urgent jobs: check-in, cleaning, guest requests, room service, the night audit. Tonoz runs them for many hotel groups at once, on one shared database. Two things must never happen. One hotel sees another hotel's guests. Or an event gets lost between two parts of the system, and a room is never cleaned.</p>
-
-  <h3>What I built</h3>
-  <ul data-stagger data-reveal>
-    <li>A guest web app, opened from the QR card in the room, in English, Turkish, German, Russian and Arabic (right to left).</li>
-    <li>Guest requests with a deadline (SLA) per department, and escalation to the managers when a request runs late.</li>
-    <li>Room service with the EU allergens on every dish, a confirmation when a dish contains one of the guest's allergens, and a live kitchen display.</li>
-    <li>A staff app in English and Turkish, from 360 px phones to desktops.</li>
-    <li>One deployable with fourteen modules (a modular monolith). Modules share no tables; they talk through events.</li>
-  </ul>
-
-  <h3>How I made it correct</h3>
-  <p class="margin note">ADR-0002<br>ADR-0012</p>
-  <p>Tenant isolation has three independent layers. Each one must refuse on its own, so a bug in one layer is not a leak. Try to get Hotel B's data.</p>
-
-  <figure class="fig iso breakout" id="iso" data-at="1" aria-labelledby="iso-cap">
-    <div class="track">
-      <div class="wire" aria-hidden="true"></div>
-      <div class="cell end"><span class="label">From</span><b>Hotel A</b><span>signed in, asks for Hotel B's ids</span></div>
-      <div class="cell stop" data-layer="1" data-msg="Refused at layer 1, the EF Core query filter. Every query only sees Hotel A's rows, so the answer is “not found”."><span class="label">Layer 1</span><b>EF Core query filter</b><span>Every query gets “tenant = Hotel A”.</span><span class="verdict">Refused</span></div>
-      <div class="cell" data-layer="2" data-msg="Layer 1 is off, as if someone forgot the filter. Refused at layer 2: PostgreSQL's row-level security policy returns no rows."><span class="label">Layer 2</span><b>PostgreSQL row-level security</b><span>The database's own policy, set per transaction.</span><span class="verdict">Refused</span></div>
-      <div class="cell" data-layer="3" data-msg="Layers 1 and 2 are off. Refused at layer 3: the app's database role cannot bypass or switch off row-level security, so the query fails."><span class="label">Layer 3</span><b>Separate database roles</b><span>The app's role owns nothing and cannot bypass RLS.</span><span class="verdict">Refused</span></div>
-      <div class="cell end" data-layer="4" data-msg="All three are off: Hotel B's rows reach Hotel A. This is why there are three."><span class="label">Target</span><b>Hotel B's rows</b><span class="verdict">Leaked</span></div>
-      <span class="dot" aria-hidden="true"></span>
-    </div>
-    <div class="controls">
-      <button class="btn primary" type="button" data-send hidden>Send a request from Hotel A for Hotel B's data</button>
-      <fieldset data-switches hidden>
-        <legend>Simulate a bug: switch a layer off</legend>
-        <label class="switch"><input type="checkbox" role="switch" checked data-l="1"> Layer 1</label>
-        <label class="switch"><input type="checkbox" role="switch" checked data-l="2"> Layer 2</label>
-        <label class="switch"><input type="checkbox" role="switch" checked data-l="3"> Layer 3</label>
-      </fieldset>
-    </div>
-    <p class="result" data-result aria-live="polite">Refused at layer 1, the EF Core query filter. Every query only sees Hotel A's rows, so the answer is “not found”.</p>
-    <p class="tally" data-reveal>
-      <span><data class="num" value="228" data-count>228</data>checks</span>
-      <span><data class="num" value="185" data-count>185</data>endpoints</span>
-      <span><data class="num zero" value="0" data-count>0</data>leaks</span>
+  <div class="panel-text">
+    <p class="mono">№ 01</p>
+    <h3 id="tonoz-h" class="title" data-split>Tonoz</h3>
+    <p class="panel-line" data-split>Multi-tenant hotel SaaS. Every hotel's data in three <em>locked</em> layers.</p>
+    <p class="odo" data-odo><span class="odo-n">228</span> <span class="unit">checks</span> <span class="odo-sep" aria-hidden="true">·</span> <span class="odo-n accent">0</span> <span class="unit">leaks</span></p>
+    <p class="mono stack">.NET 10 · ASP.NET Core · EF Core · PostgreSQL 18 · Angular · SignalR</p>
+    <p class="actions">
+      <a class="btn primary" href="work/tonoz.html" data-magnetic>Case study</a>
+      <a class="btn" data-link="tonoz-repo" href="https://github.com/meryemcilingir/tonoz" data-magnetic>GitHub</a>
     </p>
-    <blockquote>A check only counts if the request reached the code that must refuse it.</blockquote>
-    <figcaption id="iso-cap"><b>Fig. 1.1</b> The isolation suite calls every endpoint with Hotel A's session and Hotel B's ids, on every push. A validation error or a missing permission counts as a failed check, not as “no leak”. New endpoints are covered automatically.</figcaption>
-  </figure>
-
-  <p class="margin note">ADR-0001<br>ADR-0003</p>
-  <p>Modules never write to each other's tables. When a guest checks out, FrontDesk saves the stay and an event; Housekeeping reacts to the event. That event must never be lost, and never be handled twice.</p>
-
-  <figure class="fig ob breakout" id="ob" data-step="4" data-reveal aria-labelledby="ob-cap">
-    <div class="flow">
-      <div class="mod">
-        <b>FrontDesk module</b>
-        <div class="row"><span>stays</span><span class="bar"><span>stay 204 · checked out</span></span></div>
-        <div class="row"><span>outbox</span><span class="bar"><span>stay-checked-out</span></span></div>
-        <div class="tx">one transaction: both rows, or neither</div>
-        <p class="state" data-out>outbox: sent</p>
-      </div>
-      <div class="pipe" aria-hidden="true">
-        <span>dispatcher</span>
-        <div class="lane"><span class="evt"></span></div>
-        <span data-pipe>running</span>
-      </div>
-      <div class="mod">
-        <b>Housekeeping module</b>
-        <div class="row"><span>inbox</span><span class="bar"><span>stay-checked-out · seen</span></span></div>
-        <div class="row"><span>rooms</span><span class="bar"><span>room 204 · dirty, task</span></span></div>
-        <div class="tx">the inbox keeps the event id: handled once</div>
-      </div>
-    </div>
-    <div class="controls">
-      <button class="btn" type="button" data-replay hidden>Check out again</button>
-      <button class="btn primary" type="button" data-crash hidden>Crash here, between save and send</button>
-      <button class="btn primary" type="button" data-restart hidden>Restart the process</button>
-    </div>
-    <p class="result" data-result aria-live="polite">The stay and its event were saved together. The dispatcher delivered the event, and Housekeeping handled it once.</p>
-    <figcaption id="ob-cap"><b>Fig. 1.2</b> If the process dies after the save, the event is still in the outbox, so nothing is lost. The inbox remembers what it handled, so nothing runs twice. No message broker: a table, a dispatcher and idempotent handlers.</figcaption>
-  </figure>
-
-  <h3>Tests</h3>
-  <p class="margin note">CI, main<br>29 Dec 2026</p>
-  <ul data-stagger data-reveal>
-    <li><strong>1,371 tests on the latest green run on main (29 Dec 2026): 1,096 backend, 189 frontend, 86 end-to-end.</strong></li>
-    <li>Backend tests run against real PostgreSQL in containers, not in-memory fakes. One fires 20 parallel bookings at the last free room: exactly one wins.</li>
-    <li>End-to-end tests run in random order with zero retries. A test that passes only in one order, or only on a second try, fails.</li>
-    <li>A separate workflow moves the CI runner's clock to month end, 31 December and the next EU daylight-saving change, and runs the backend there.</li>
-    <li>35 decision records (ADRs), each with the alternatives I rejected.</li>
-    <li>Docker images for amd64 and arm64. The arm64 image is started and checked before it is pushed.</li>
-  </ul>
-
-  <p class="margin note">v0.4.1</p>
-  <p>One of those clock runs found a bug after midnight. Drag the hotel clock:</p>
-  <figure class="fig bd mini" data-bd aria-labelledby="bd1-cap">
-    <div class="controls"><label class="label" for="bd1">Hotel clock</label><output class="now" for="bd1" data-now>02:00</output></div>
-    <input type="range" id="bd1" min="0" max="24" step="1" value="16" aria-valuetext="02:00" disabled>
-    <div class="scale" aria-hidden="true"><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div>
-    <div class="rows">
-      <div class="r"><span class="label">Calendar date</span><span class="date" data-cal>13 June</span></div>
-      <div class="r"><span class="label">Business date</span><span class="date diff" data-biz>12 June</span></div>
-    </div>
-    <figcaption id="bd1-cap"><b>Fig. 1.3</b> Between midnight and the night audit, a walk-in belongs to last night. <a href="writing/midnight-bookings.html" data-draft hidden>How I found and fixed it</a></figcaption>
-  </figure>
-
-  <h3>AI concierge</h3>
-  <p>Guests can ask the hotel's concierge in their own language. It answers only from the hotel's knowledge base, the menu and the guest's bill. Anything that would change something becomes a card the guest must confirm. When it cannot answer, it hands over to reception; emergency words skip the AI entirely. Before any AI sees a message, names, e-mail addresses, phone numbers, bank account numbers and addresses are replaced.</p>
-  <p class="ledger" data-reveal><span><data value="34" data-count>34</data> prompt-injection tests</span><span class="sep" aria-hidden="true">·</span><span><data value="26" data-count>26</data> golden Q&amp;A checks</span><span class="sep" aria-hidden="true">·</span><span>on every change</span></p>
-  <p class="small soft">The demo uses a simulated provider, so no real AI is called.</p>
-
-  <h3>Automation</h3>
-  <p>Managers write rules as sentences, such as “when a VIP checks in, ask for welcome amenities”, and test them on the last 30 days before switching them on.</p>
-  <div class="card breakout" data-loop="view">
-    <div class="media">
-      <img src="assets/tonoz-automation-poster.webp" alt="Tonoz rule editor: when a VIP guest checks in, create a guest request for welcome amenities; tested on the last 30 days first" width="800" height="450" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/tonoz-automation.mp4" type="video/mp4"></video>
-    </div>
-  </div>
-
-  <h3>Results</h3>
-  <ul data-stagger data-reveal>
-    <li>Six tagged releases, v0.1.0 to v0.4.1, each with a changelog and container images.</li>
-    <li>228 isolation checks across 185 endpoints, 0 leaks on the last push.</li>
-    <li>1,371 tests green on main.</li>
-  </ul>
-
-  <h3>Full walkthrough</h3>
-  <div class="player breakout">
-    <video controls preload="none" playsinline poster="assets/tonoz-walkthrough-poster.webp" width="1280" height="720" aria-label="Tonoz full walkthrough, 91 seconds, no sound">
-      <source src="assets/tonoz-walkthrough.mp4" type="video/mp4">
-      <track kind="captions" src="assets/tonoz-walkthrough.en.vtt" srclang="en" label="English" default>
-    </video>
-  </div>
-  <p class="player-cap">91 s · no sound · captions in English</p>
-
-  <p class="links">
-    <a data-link="tonoz-repo" href="https://github.com/meryemcilingir/tonoz">GitHub: tonoz</a>
-    <a data-link="tonoz-rel" href="https://github.com/meryemcilingir/tonoz/releases">Releases</a>
-    <span class="soft">Live demo coming soon</span>
-  </p>
-  <svg class="end-arch draw" data-reveal viewBox="0 0 120 70" aria-hidden="true" focusable="false"><use href="#arch"/></svg>
-</article>
-
-<!-- ══ CASE STUDY 2 ════════════════════════════════════════════════════ -->
-<article class="grid case" id="adaptif" aria-labelledby="adaptif-h">
-  <p class="margin"><span class="sec-no">№ 02</span>9 migrations<br>6 roles</p>
-  <h2 id="adaptif-h"><span data-name="product2">Adaptif</span></h2>
-  <p class="lead">An adaptive learning platform for schools and training providers. Exams are built from learning outcomes, not picked at random.</p>
-  <p class="stack">Angular 21 · NestJS · Prisma · PostgreSQL · JWT</p>
-
-  <div class="player breakout" data-player data-audio>
-    <video controls preload="none" playsinline poster="assets/adaptive-education-cover.webp" width="1920" height="1080" aria-label="Product video, 40 seconds: music and sound effects, no narration">
-      <source src="assets/adaptive-education-40s-16x9.mp4" type="video/mp4">
-    </video>
-    <button class="btn small sound" type="button" data-sound hidden>Sound on</button>
-  </div>
-  <p class="player-cap"><span data-name="product2">Adaptif</span> in 40 seconds. <span data-link="adaptif-video-note">Shown as adaptive-education in the video.</span></p>
-
-  <h3>What I built</h3>
-  <ul data-stagger data-reveal>
-    <li>Six roles: platform administrator, program manager, instructor, assessment specialist, student and observer. Sign-in with JWT; roles, permissions and data scope are checked on the server, not only hidden in the interface.</li>
-    <li>A question bank with versions and a review workflow (below).</li>
-    <li>Exam blueprints that pick questions by learning outcome and difficulty.</li>
-    <li>A timed exam player with autosave. If the connection drops, answers stay on the device and are sent on reconnect.</li>
-    <li>Analytics for each role: mastery heatmap, item analysis, cohort trends.</li>
-    <li>The interface in English and Turkish.</li>
-    <li>Docker; the demo runs on Render with a Neon PostgreSQL database; nine versioned Prisma migrations.</li>
-  </ul>
-
-  <h3>The question workflow</h3>
-  <p>A question cannot reach an exam until someone other than its author has approved it. Only two of the six roles can move a question at all. Pick a state to see who can move it, and where.</p>
-
-  <figure class="fig sm breakout" id="sm" aria-labelledby="sm-cap">
-    <div class="machine draw" data-reveal>
-      <svg class="edges" aria-hidden="true" focusable="false">
-        <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="none" stroke="context-stroke"/></marker></defs>
-        <rect class="review-box" x="26.6%" y="5%" width="46.8%" height="78%"/>
-        <text x="27.6%" y="11%">REVIEW</text>
-        <line class="ln on" pathLength="1" style="--i:0" data-from="draft" data-to="under" x1="20.6%" y1="22%" x2="28.6%" y2="22%" marker-end="url(#ah)"/>
-        <text x="23.6%" y="17%" text-anchor="middle">submit</text>
-        <line class="ln" pathLength="1" style="--i:1" data-from="under revision approved" data-to="draft" x1="26.6%" y1="29%" x2="20.6%" y2="29%" marker-end="url(#ah)"/>
-        <text x="23.6%" y="38%" text-anchor="middle">withdraw</text>
-        <line class="ln" pathLength="1" style="--i:2" data-from="under" data-to="approved" x1="46.2%" y1="25%" x2="53.8%" y2="25%" marker-end="url(#ah)"/>
-        <text x="50%" y="19.5%" text-anchor="middle">approve</text>
-        <line class="ln" pathLength="1" style="--i:3" data-from="under" data-to="revision" x1="37%" y1="32.8%" x2="41%" y2="59.4%" marker-end="url(#ah)"/>
-        <text x="37.4%" y="45%" text-anchor="end">revise or reject</text>
-        <text x="37.4%" y="50.5%" text-anchor="end">reason required</text>
-        <line class="ln" pathLength="1" style="--i:4" data-from="revision" data-to="under" x1="46%" y1="59.4%" x2="42.5%" y2="32.8%" marker-end="url(#ah)"/>
-        <text x="45.8%" y="47%">resubmit</text>
-        <line class="ln" pathLength="1" style="--i:5" data-from="approved" data-to="published" x1="71.4%" y1="25%" x2="79.2%" y2="25%" marker-end="url(#ah)"/>
-        <text x="76.3%" y="19.5%" text-anchor="middle">publish</text>
-        <line class="ln" pathLength="1" style="--i:6" data-from="published" data-to="archived" x1="88%" y1="32.8%" x2="88%" y2="59.4%" marker-end="url(#ah)"/>
-        <text x="89.5%" y="47%">archive</text>
-        <line class="ln" pathLength="1" style="--i:7" data-from="archived" x1="88%" y1="74.8%" x2="88%" y2="90%"/>
-        <line class="ln" pathLength="1" style="--i:8" data-from="archived" x1="88%" y1="90%" x2="11.9%" y2="90%"/>
-        <line class="ln" pathLength="1" style="--i:9" data-from="archived" data-to="draft" x1="11.9%" y1="90%" x2="11.9%" y2="32.8%" marker-end="url(#ah)"/>
-        <text x="50%" y="97%" text-anchor="middle">restore: back to Draft, never straight to Published</text>
-      </svg>
-      <button class="state-btn s-draft" type="button" data-s="draft" aria-pressed="true">Draft</button>
-      <button class="state-btn s-under" type="button" data-s="under" aria-pressed="false">Under review</button>
-      <button class="state-btn s-approved" type="button" data-s="approved" aria-pressed="false">Approved</button>
-      <button class="state-btn s-published" type="button" data-s="published" aria-pressed="false">Published</button>
-      <button class="state-btn s-revision" type="button" data-s="revision" aria-pressed="false">Revision requested</button>
-      <button class="state-btn s-archived" type="button" data-s="archived" aria-pressed="false">Archived</button>
-    </div>
-
-    <div class="panel" aria-live="polite">
-      <div data-pane="draft">
-        <h4>Draft</h4>
-        <ul><li><span class="who">Instructor</span> → Under review. Only a draft can be submitted.</li></ul>
-      </div>
-      <div data-pane="under" hidden>
-        <h4>Under review</h4>
-        <ul>
-          <li><span class="who">Assessment specialist</span> → Approved.</li>
-          <li><span class="who">Assessment specialist</span> → Revision requested, to ask for changes or to reject. A reason is required either way; there is no separate “Rejected” state.</li>
-          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
-        </ul>
-      </div>
-      <div data-pane="revision" hidden>
-        <h4>Revision requested</h4>
-        <ul>
-          <li><span class="who">Instructor</span> → Under review, after fixing what the reason asked for.</li>
-          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
-        </ul>
-      </div>
-      <div data-pane="approved" hidden>
-        <h4>Approved</h4>
-        <ul>
-          <li><span class="who">Assessment specialist</span> → Published, only if the answer is valid for the question type and the question is linked to at least one learning outcome.</li>
-          <li><span class="who">Assessment specialist</span> → Draft, to withdraw it from review.</li>
-        </ul>
-      </div>
-      <div data-pane="published" hidden>
-        <h4>Published</h4>
-        <ul><li><span class="who">Assessment specialist</span> → Archived. A published question cannot be deleted; it is archived first.</li></ul>
-      </div>
-      <div data-pane="archived" hidden>
-        <h4>Archived</h4>
-        <ul><li><span class="who">Assessment specialist</span> → Draft. Never straight back to Published: it goes through review again.</li></ul>
-      </div>
-    </div>
-
-    <p class="roles">
-      <span class="can"><b>Instructor</b> writes, submits, resubmits</span>
-      <span class="can"><b>Assessment specialist</b> decides, publishes, archives</span>
-      <span><b>Platform administrator</b>, <b>program manager</b>, <b>student</b>, <b>observer</b>: cannot open the question bank</span>
-    </p>
-
-    <details>
-      <summary>All transitions, as in the code</summary>
-      <table>
-        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Who</th><th scope="col">Rule</th></tr></thead>
-        <tbody>
-          <tr><td>Draft</td><td>Under review</td><td>Instructor</td><td>only from Draft</td></tr>
-          <tr><td>Under review</td><td>Approved</td><td>Assessment specialist</td><td></td></tr>
-          <tr><td>Under review</td><td>Revision requested</td><td>Assessment specialist</td><td>reason required (revise or reject)</td></tr>
-          <tr><td>Revision requested</td><td>Under review</td><td>Instructor</td><td>resubmit</td></tr>
-          <tr><td>Approved</td><td>Published</td><td>Assessment specialist</td><td>valid answer, at least one learning outcome</td></tr>
-          <tr><td>Any review status</td><td>Draft</td><td>Assessment specialist</td><td>withdraw</td></tr>
-          <tr><td>Published</td><td>Archived</td><td>Assessment specialist</td><td></td></tr>
-          <tr><td>Archived</td><td>Draft</td><td>Assessment specialist</td><td>never straight to Published</td></tr>
-        </tbody>
-      </table>
-    </details>
-    <figcaption id="sm-cap"><b>Fig. 2.1</b> The rules live in plain functions shared by the server and the interface, so the two cannot drift apart. Two assessment specialists cannot decide on the same question at once: the write checks the version and answers 409.</figcaption>
-  </figure>
-
-  <div class="btns">
-    <a class="btn primary" data-link="adaptif-demo" href="https://adaptif-web.onrender.com">Live demo</a>
-    <a class="btn" data-link="adaptif-repo" href="https://github.com/meryemcilingir/Adaptif-Egitim">GitHub</a>
-  </div>
-  <p class="small soft">One click to try any role. Free tier, may take 30–60 s to wake up.</p>
-  <svg class="end-arch draw" data-reveal viewBox="0 0 120 70" aria-hidden="true" focusable="false"><use href="#arch"/></svg>
-</article>
-
-<!-- ══ HOW I WORK ═════════════════════════════════════════════════════ -->
-<section class="grid" id="how" aria-labelledby="how-h">
-  <p class="margin">Method<br>four habits</p>
-  <h2 id="how-h">How I work</h2>
-  <ol class="work-list" data-stagger data-reveal>
-    <li><h3>Decisions written down</h3><p>A decision that is costly to undo gets a short record: the context, what I chose, and the alternatives I rejected. Tonoz has 35.</p></li>
-    <li><h3>Tests that prove the fix</h3><p>When I fix a bug, I add the test, then revert the fix on a throwaway branch and confirm the new test fails. A test that cannot fail proves nothing.</p></li>
-    <li><h3>Security and privacy by default</h3><p>Isolation enforced by the database, not only by the code. Least-privilege database roles. Personal data replaced before a message reaches an AI.</p></li>
-    <li><h3>AI agents, my architecture</h3><p>I use AI coding agents to work faster. I own the architecture, write the decisions down, and review every change before it merges.</p></li>
-  </ol>
-</section>
-
-<!-- ══ SMALLER WORK: copy one <article class="card"> to add a project (README.md → "Work card") ═══ -->
-<section class="grid" id="work" aria-labelledby="work-h">
-  <p class="margin"><span class="sec-no">№ 03</span>Concept projects</p>
-  <h2 id="work-h">Brand websites and 3D product pages</h2>
-  <p class="lead">Concept projects for fictional brands, designed and built by me.</p>
-  <div class="cards breakout">
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/aurevia-home.webp" alt="AUREVIA home page: a stone hotel entrance at dusk, the name in large serif letters" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/aurevia-home.mp4" type="video/mp4"></video>
-      </div>
-      <h3>AUREVIA <span class="tag">Concept project</span></h3>
-      <p>A luxury hotel site with a scroll-driven entrance.</p>
-      <p class="stack">Next.js · GSAP · Tailwind</p>
-      <p class="links"><a href="https://aurevia-hotel-ten.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/aurevia-hotel">Code</a></p>
-    </article>
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/ember-oak-home.webp" alt="Ember &amp; Oak home page for a café" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/ember-oak-home.mp4" type="video/mp4"></video>
-      </div>
-      <h3>Ember &amp; Oak <span class="tag">Concept project</span></h3>
-      <p>A café site with its own admin panel for the menu.</p>
-      <p class="stack">Astro · libSQL</p>
-      <!-- Code link hidden: the repo's test files contain hard-coded ADMIN_PASSWORD values (see README TODO). Remove `hidden` once Meryem confirms they are test-only. -->
-      <p class="links"><a href="https://ember-and-oak-cafe-bice.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/ember-and-oak-cafe" hidden>Code</a></p>
-    </article>
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/sunpane-hero-menu.webp" alt="Sunpane: an illustrated café home page with its menu" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/sunpane-hero-menu.mp4" type="video/mp4"></video>
-      </div>
-      <h3>Sunpane <span class="tag">Concept project</span></h3>
-      <p>An illustrated café site.</p>
-      <p class="stack">Vanilla JS · Vite</p>
-      <p class="links"><a href="https://sunpane-concept.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/sunpane-concept">Code</a></p>
-    </article>
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/analog-revival-scroll.webp" alt="Analog Revival: a 3D product page for an analog camera" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/analog-revival-scroll.mp4" type="video/mp4"></video>
-      </div>
-      <h3>Analog Revival <span class="tag">Concept project</span></h3>
-      <p>A 3D product page where the camera follows the scroll.</p>
-      <p class="stack">Three.js · GSAP · Lenis</p>
-      <p class="links"><a href="https://analog-revival.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/analog-revival">Code</a></p>
-    </article>
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/offscript-volta.webp" alt="OFFSCRIPT: the VOLTA concept site" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/offscript-volta.mp4" type="video/mp4"></video>
-      </div>
-      <h3>OFFSCRIPT · VOLTA <span class="tag">Concept project</span></h3>
-      <p>A studio site with four concept sites inside: VOLTA, FORMA, AURA and NOCTURNE.</p>
-      <p class="stack">React · Three.js · Vite</p>
-      <p class="links"><a data-link="offscript" href="https://offscript-eosin.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/offscript">Code</a></p>
-    </article>
-
-    <article class="card" data-loop>
-      <div class="media">
-        <img src="assets/work/offscript-nocturne.webp" alt="OFFSCRIPT: the NOCTURNE concept site" width="960" height="540" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/work/offscript-nocturne.mp4" type="video/mp4"></video>
-      </div>
-      <h3>OFFSCRIPT · NOCTURNE <span class="tag">Concept project</span></h3>
-      <p>The same studio site: NOCTURNE, one of its four concept sites.</p>
-      <p class="stack">React · Three.js · Vite</p>
-      <p class="links"><a data-link="offscript" href="https://offscript-eosin.vercel.app">Live site</a><a href="https://github.com/meryemcilingir/offscript">Code</a></p>
-    </article>
-
   </div>
 </section>
 
-<!-- ══ WRITING: hidden until Meryem approves the article (also not in sitemap.xml) ═══ -->
-<section class="grid" id="writing" aria-labelledby="writing-h" hidden>
-  <p class="margin">Writing</p>
-  <h2 id="writing-h">Writing</h2>
-  <a class="wcard" href="writing/midnight-bookings.html">
-    <svg viewBox="0 0 320 150" aria-hidden="true" focusable="false">
-      <text x="0" y="16">22:00</text><text x="150" y="16">00:00</text><text x="290" y="16">04:00</text>
-      <line class="ln" x1="0" y1="30" x2="320" y2="30"/><line class="ln key" x1="240" y1="22" x2="240" y2="38"/>
-      <text x="0" y="70">CALENDAR</text><line class="ln" x1="90" y1="66" x2="160" y2="66"/><line class="ln" x1="160" y1="66" x2="320" y2="66" stroke-dasharray="3 3"/>
-      <text x="0" y="110">BUSINESS</text><line class="ln key" x1="90" y1="106" x2="240" y2="106"/><line class="ln" x1="240" y1="106" x2="320" y2="106" stroke-dasharray="3 3"/>
-      <circle cx="213" cy="106" r="5" fill="#8A4B2A"/><text x="196" y="132">02:00</text>
-    </svg>
-    <span><span class="label">Tonoz · v0.4.1</span><br><strong class="h3like">Midnight bookings: when “today” means last night</strong><br><span class="small soft">After midnight, a walk-in belongs to the hotel's business date, not the calendar date. My first guess was wrong.</span></span>
-  </a>
-</section>
+<div class="marquee slow" aria-hidden="true"><div class="marquee-track">
+  <span>Concept projects · Brand websites · 3D product pages · </span><span>Concept projects · Brand websites · 3D product pages · </span>
+</div></div>
 
-<!-- ══ FREELANCE ═══════════════════════════════════════════════════════ -->
-<section class="grid" id="freelance" aria-labelledby="free-h">
-  <p class="margin">Remote · EU/UK<br>contract</p>
-  <h2 id="free-h">Freelance</h2>
-  <p class="lead">Available for SaaS MVPs, .NET APIs, Angular dashboards and fast brand websites.</p>
-  <div class="btns">
-    <a class="btn primary" data-link="email" href="mailto:meryemcilingir.dev@gmail.com">Email me</a>
-    <!-- TODO Meryem: Fiverr URL; set href and remove `hidden` -->
-    <a class="btn" data-link="fiverr" href="#" hidden>Fiverr</a>
+<!-- Gallery: copy one <article class="shot"> to add a site (README.md → "Gallery item") -->
+<section class="gallery" id="brand" aria-labelledby="brand-h">
+  <div class="gallery-head">
+    <p class="mono">№ 03</p>
+    <h3 id="brand-h" class="title" data-split>Brand websites <em>&amp; 3D</em></h3>
+    <p class="panel-line soft">Concept projects for fictional brands, designed and built by me.</p>
+  </div>
+  <div class="gallery-track">
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/aurevia-home.webp" width="960" height="540" aria-label="AUREVIA home page, a scroll-driven hotel entrance"><source src="assets/work/aurevia-home.mp4" type="video/mp4"></video></div>
+      <h4>AUREVIA</h4>
+      <p class="mono">Concept project · Next.js · GSAP · Tailwind</p>
+      <p class="shot-links"><a href="https://aurevia-hotel-ten.vercel.app">Live</a><a href="https://github.com/meryemcilingir/aurevia-hotel">Code</a></p>
+    </article>
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/ember-oak-home.webp" width="960" height="540" aria-label="Ember and Oak café home page"><source src="assets/work/ember-oak-home.mp4" type="video/mp4"></video></div>
+      <h4>Ember &amp; Oak</h4>
+      <p class="mono">Concept project · Astro · libSQL</p>
+      <!-- Code link hidden: the repo's test files contain hard-coded ADMIN_PASSWORD values. Remove `hidden` once confirmed test-only. -->
+      <p class="shot-links"><a href="https://ember-and-oak-cafe-bice.vercel.app">Live</a><a href="https://github.com/meryemcilingir/ember-and-oak-cafe" hidden>Code</a></p>
+    </article>
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/sunpane-hero-menu.webp" width="960" height="540" aria-label="Sunpane, an illustrated café site"><source src="assets/work/sunpane-hero-menu.mp4" type="video/mp4"></video></div>
+      <h4>Sunpane</h4>
+      <p class="mono">Concept project · Vanilla JS · Vite</p>
+      <p class="shot-links"><a href="https://sunpane-concept.vercel.app">Live</a><a href="https://github.com/meryemcilingir/sunpane-concept">Code</a></p>
+    </article>
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/analog-revival-scroll.webp" width="960" height="540" aria-label="Analog Revival, a 3D headphone page where the camera follows the scroll"><source src="assets/work/analog-revival-scroll.mp4" type="video/mp4"></video></div>
+      <h4>Analog Revival</h4>
+      <p class="mono">Concept project · Three.js · GSAP · Lenis</p>
+      <p class="shot-links"><a href="https://analog-revival.vercel.app">Live</a><a href="https://github.com/meryemcilingir/analog-revival">Code</a></p>
+    </article>
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/offscript-volta.webp" width="960" height="540" aria-label="OFFSCRIPT, the VOLTA concept site"><source src="assets/work/offscript-volta.mp4" type="video/mp4"></video></div>
+      <h4>OFFSCRIPT · VOLTA</h4>
+      <p class="mono">Concept project · React · Three.js · Vite</p>
+      <p class="shot-links"><a href="https://offscript-eosin.vercel.app">Live</a><a href="https://github.com/meryemcilingir/offscript">Code</a></p>
+    </article>
+    <article class="shot" data-cursor="View">
+      <div class="shot-media"><video muted loop playsinline controls preload="none" poster="assets/work/offscript-nocturne.webp" width="960" height="540" aria-label="OFFSCRIPT, the NOCTURNE concept site"><source src="assets/work/offscript-nocturne.mp4" type="video/mp4"></video></div>
+      <h4>OFFSCRIPT · NOCTURNE</h4>
+      <p class="mono">Concept project · React · Three.js · Vite</p>
+      <p class="shot-links"><a href="https://offscript-eosin.vercel.app">Live</a><a href="https://github.com/meryemcilingir/offscript">Code</a></p>
+    </article>
   </div>
 </section>
 
-<!-- ══ ABOUT ═══════════════════════════════════════════════════════════ -->
-<section class="grid" id="about" aria-labelledby="about-h">
-  <p class="margin">Background</p>
-  <h2 id="about-h">About</h2>
-  <!-- TODO Meryem: rewrite this neutral draft in your own words -->
-  <p>I am a full-stack developer based in Türkiye, working mainly with .NET, Angular and PostgreSQL. I build business software, and I spend most of my care on the parts that have to be right: data isolation, consistency and tests.</p>
-  <ul data-stagger data-reveal>
-    <li>Associate Degree in Computer Programming, Hacettepe University (2026).</li>
-    <li>Bilicisoft: Angular development and pre-sales, presenting software to public-sector clients, including ministries.</li>
-    <li>Hacettepe University, IT department: part-time IT assistant.</li>
-    <li>English: C1.</li>
-  </ul>
-</section>
-
-<!-- ══ CONTACT ═════════════════════════════════════════════════════════ -->
-<section class="grid" id="contact" aria-labelledby="contact-h">
-  <p class="margin">UTC+3</p>
-  <h2 id="contact-h">Contact</h2>
-  <p>E-mail is the quickest way to reach me.</p>
-  <ul class="contact-list">
-    <li><span class="label">Email</span><a data-link="email" href="mailto:meryemcilingir.dev@gmail.com">meryemcilingir.dev@gmail.com</a></li>
-    <li><span class="label">GitHub</span><a data-link="github" href="https://github.com/meryemcilingir">github.com/meryemcilingir</a></li>
-    <li><span class="label">LinkedIn</span><a data-link="linkedin" href="https://www.linkedin.com/in/meryem-%C3%A7ilingir/">linkedin.com/in/meryem-çilingir</a></li>
-  </ul>
-  <svg class="end-arch draw" data-reveal viewBox="0 0 120 70" aria-hidden="true" focusable="false"><use href="#arch"/></svg>
+<!-- PROTOTYPE: Adaptif panel, How I work and Contact come in phase 2 -->
+<section class="end" aria-labelledby="talk">
+  <h2 id="talk" class="display talk"><a data-link="email" href="mailto:meryemcilingir.dev@gmail.com">Let's <em>talk</em><span class="fill" aria-hidden="true">Let's <em>talk</em></span></a></h2>
 </section>
 
 </main>
-<footer class="grid">
-  <p class="label">© 2026 Meryem Çilingir · Hand-written HTML, CSS and a little JavaScript. No cookies, no trackers.</p>
-</footer>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
 </body>
 </html>

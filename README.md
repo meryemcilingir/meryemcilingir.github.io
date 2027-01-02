@@ -6,7 +6,8 @@ no external requests. Design spec: [DESIGN.md](DESIGN.md).
 
 ```
 index.html                      home: intro, hero + showreel, project panels, brand gallery, how I work, contact
-work/tonoz.html, adaptif.html   case studies (one interaction each)
+work/tonoz.html, irl.html,      case studies (Tonoz and Adaptif: one interaction each; irl: screenshots)
+  adaptif.html
 writing/midnight-bookings.html  article (DRAFT, noindex, not in the sitemap)
 404.html                        GitHub Pages "not found" page
 css/main.css                    home page styles

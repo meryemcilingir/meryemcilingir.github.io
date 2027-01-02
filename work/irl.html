@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>irl, case study · Meryem Çilingir</title>
+<meta name="description" content="A mobile-first platform for small real-life events: 80 buyers for 12 places and none oversold, the address only for ticket holders, one 512 MB container on a free tier.">
+<link rel="canonical" href="https://meryemcilingir.github.io/work/irl.html">
+<meta name="theme-color" content="#0C0C10">
+<meta property="og:type" content="article">
+<meta property="og:title" content="irl, case study · Meryem Çilingir">
+<meta property="og:description" content="A mobile-first platform for small real-life events: 80 buyers for 12 places and none oversold, the address only for ticket holders, one 512 MB container on a free tier.">
+<meta property="og:image" content="https://meryemcilingir.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/longform.css">
+<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('curtain')){h.classList.add('curtain-in');sessionStorage.removeItem('curtain')}}catch(e){}})(document.documentElement)</script>
+<script src="../js/site.js" defer></script>
+<script src="../js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-mark" href="../index.html" aria-label="MÇ, Meryem Çilingir, home">MÇ</a>
+  <nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#contact">Contact</a></nav>
+</header>
+<main id="main" class="grid">
+  <div class="case-head">
+    <p class="mono">№ 02 · Case study</p>
+    <h1 class="case-title">irl</h1>
+    <p class="lead">A mobile-first platform for small real-life events: supper clubs, walks, workshops, gigs. Life happens <em>IRL</em>.</p>
+    <p class="stack">.NET 10 · EF Core · PostgreSQL 18 · Angular SSR · SignalR · PWA</p>
+    <p class="ledger"><span>v0.5</span><span class="sep" aria-hidden="true">·</span><span><data value="80" data-count>80</data> buyers</span><span class="sep" aria-hidden="true">·</span><span><data value="12" data-count>12</data> places</span><span class="sep" aria-hidden="true">·</span><span><data value="0" data-count>0</data> oversold</span></p>
+    <div class="btns">
+      <a class="btn primary" data-link="irl-demo" href="https://irl-a9ji.onrender.com">Try it</a>
+    </div>
+    <p class="small soft">Free server, the first load can take up to a minute. Use 'Try as a guest', no sign-up. Fictional demo data, simulated payments.</p>
+  </div>
+
+  <div class="player breakout">
+    <video controls muted preload="none" playsinline poster="../assets/irl-kapak-16x9.webp" width="1920" height="1080" aria-label="irl promo video, 32 seconds, muted until you turn the sound on">
+      <source src="../assets/irl-tanitim-16x9-linkli.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="player-cap">irl in 32 seconds. Starts muted; the sound is in the controls.</p>
+
+  <section class="part" aria-labelledby="i1">
+    <h2 id="i1">What it is</h2>
+    <p>irl is for finding, hosting and attending small real-life events: supper clubs, walks, workshops, gigs and talks. Guests hold a place for ten minutes, pay, and get a QR ticket that a host scans at the door with a phone. At the end of the year, a private Wrapped counts the nights they actually went.</p>
+  </section>
+  <figure class="fig shots breakout" aria-labelledby="shots-cap">
+    <div class="shot-row">
+      <img src="../assets/irl/home-tonight-390.webp" srcset="../assets/irl/home-tonight-390.webp 390w, ../assets/irl/home-tonight.webp 780w" sizes="(min-width:760px) 250px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt="irl home screen on a phone. The Tonight strip shows your next ticket, Board Games and Bad Puns, in 9 days; date chips Tonight, Sun 3, Mon 4 filter the feed; below, a Sol Supper Club photo with its date stub.">
+      <img src="../assets/irl/event-390.webp" srcset="../assets/irl/event-390.webp 390w, ../assets/irl/event.webp 780w" sizes="(min-width:760px) 250px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt="Event page for Dumplings &amp; Strangers at Copper Kitchen, Dalston. Only the area is shown; the line under it says the exact address is for ticket holders, 3 hours before the start.">
+      <img src="../assets/irl/ticket-390.webp" srcset="../assets/irl/ticket-390.webp 390w, ../assets/irl/ticket.webp 780w" sizes="(min-width:760px) 250px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt="A ticket for Board Games and Bad Puns with a QR code and a six-character code for the door, paid with a simulated demo payment, and an Add to calendar button.">
+      <img src="../assets/irl/memory-made-390.webp" srcset="../assets/irl/memory-made-390.webp 390w, ../assets/irl/memory-made.webp 780w" sizes="(min-width:760px) 250px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt="A memory card after Risograph for Beginners, Peckham, London, 28 December 2026: 25 came, no names. Buttons to save or share the image.">
+    </div>
+    <figcaption id="shots-cap"><b>Fig. 2.1</b> Home, event, ticket and memory card at 390 px, taken by Playwright in CI on the seeded demo. Every person, host and venue in it is made up.</figcaption>
+  </figure>
+
+  <section class="part" aria-labelledby="i2">
+    <h2 id="i2">Problems I worked on</h2>
+
+    <h3>No place is sold twice</h3>
+    <p>A small event has few places, and many people want them at the same moment. Every write that changes sold or held places first locks the event's inventory row (<code>SELECT … FOR UPDATE</code>), expires overdue holds and hands freed places to the waitlist, then recounts. At the door, check-in is one conditional update, so a ticket gets in once.</p>
+    <p>The proof runs on every push, on real PostgreSQL 18 in a container: 80 simulated buyers race for 12 places, with expiring holds, slow payers, cancellations and waitlist offers mixed in, while a sampler checks the rules in SQL every ~10 ms. Highest sold + held seen: 12 of 12, zero violations. To check that the test can fail, I removed the lock on purpose in a throwaway pull request: the same test failed, with 14 of 12 places taken.</p>
+
+    <h3>Private by design</h3>
+    <p>Many of these events happen in someone's home. The exact address is removed from every shared contract and public page, and one rule decides who gets it: the host, and ticket holders from the time the host chooses (with the ticket, or 1–48 hours before the start; 3 by default). “I'm coming alone, say hi” is off by default and mutual: you see who else is coming alone only after ticking it yourself, only with a valid ticket, and only first names and portraits. Blocks work both ways, here and for the address. A host can also make an event unlisted: link only, never in the feed, search or map, with a slug that cannot be guessed.</p>
+    <p>The tests sign in as an anonymous visitor, an outsider who saved and follows the event, a waitlisted user and a blocked holder, read every endpoint that can mention the event, and check that the address never comes back. For unlisted events, sixteen list endpoints are read the same way and never carry its title, id or link.</p>
+
+    <h3>Measured, not assumed</h3>
+    <ul data-stagger data-reveal>
+      <li>The event page jumped while it loaded: layout shift 0.29. On hydration it briefly drew its loading skeleton again; seeding the first render from the server's data brought it to 0.001.</li>
+      <li>The feed scored 50–70 on Lighthouse mobile. Compressed responses, a feed that keeps the server's cards instead of reloading them, and photos sized per slot moved it to 90 and above (median of three runs).</li>
+      <li>While writing the deploy guide I found that the demo reset missed two tables, so the first reset after someone ticked “going solo” would have failed. It was fixed, with a test, before the live demo could hit it.</li>
+      <li>Tokens never reach the logs: every API log line is redacted, and CI runs the container with request logging on and fails on any token in its output.</li>
+    </ul>
+
+    <h3>Built for a free server</h3>
+    <p>The web front door and the API run in one container, and CI runs every end-to-end journey against the production image capped at 512 MB, the size of Render's free tier. The database is Neon's free PostgreSQL. The live door screen talks over WebSockets (SignalR) and polls every 15 s when the socket drops. A free server sleeps, so the first visitor gets a “Waking up” page while the API starts, and a GitHub Actions job resets the demo data every night.</p>
+  </section>
+
+  <section class="part" aria-labelledby="i3">
+    <h2 id="i3">Numbers</h2>
+    <p class="tally" data-reveal>
+      <span><data class="num" value="300" data-count>300+</data>backend tests</span>
+      <span><data class="num" value="77" data-count>77+</data>end-to-end tests</span>
+      <span><data class="num" value="100" data-count>100</data>Lighthouse accessibility</span>
+      <span><data class="num zero" value="0" data-count>0</data>oversold</span>
+    </p>
+    <ul>
+      <li>Lighthouse mobile performance, median of three runs in CI: 90–92 on the feed, 94–97 on an event page. Accessibility 100 on every run.</li>
+      <li>Oversell proof: 80 buyers, 12 places, 0 violations, on every push.</li>
+      <li>Backend tests are unit, architecture and integration tests on PostgreSQL 18; end-to-end tests run against the production Docker image, with no retries.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="i4">
+    <h2 id="i4">Stack</h2>
+    <p>.NET 10 modular monolith, EF Core, PostgreSQL 18, Angular with server-side rendering, PWA, SignalR, MapLibre, Playwright, Testcontainers, FsCheck, GitHub Actions, Docker, Render, Neon.</p>
+  </section>
+
+  <section class="part" aria-labelledby="i5">
+    <h2 id="i5">How I worked</h2>
+    <p>I wrote the requirements and decisions and reviewed every change; the implementation was built with Claude Code.</p>
+  </section>
+
+  <p class="links">
+    <a data-link="irl-demo" href="https://irl-a9ji.onrender.com">Live demo</a>
+    <!-- TODO: replace with the repo link when it is public -->
+    <span class="soft">Code available on request: <a data-link="email" href="mailto:meryemcilingir.dev@gmail.com">meryemcilingir.dev@gmail.com</a></span>
+  </p>
+</main>
+<nav class="next-nav" aria-label="Next case study"><a class="next" href="adaptif.html"><span class="mono">Next case study</span><b><span data-name="product2">Adaptif</span> →</b></a></nav>
+<footer class="foot"><p class="mono">© 2026 Meryem Çilingir</p><p class="mono"><a href="../index.html">← Back to the home page</a></p></footer>
+</body>
+</html>

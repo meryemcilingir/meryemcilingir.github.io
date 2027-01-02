@@ -26,15 +26,15 @@ No gradients, icons, emoji, boxed card grids or dotted backgrounds. One static g
    On desktop the hero drifts away on scroll (no pinning). No showreel here.
 3. About: who I am in two sentences, what I care about, the stack, and a dated timeline
    (Tonoz, Adaptif, Bilicisoft, Hacettepe IT, degree). Ends with "Here are a few things I've built ↓".
-4. № 01 Tonoz, № 02 Adaptif: pinned panels (desktop), video clip-reveal, title mask-reveal, odometer, buttons.
-5. № 03 Brand websites & 3D: pinned horizontal gallery (desktop), native swipe on phones; full showreel link here.
+4. № 01 Tonoz, № 02 irl, № 03 Adaptif: pinned panels (desktop), video clip-reveal, title mask-reveal, odometer, buttons.
+5. № 04 Brand websites & 3D: pinned horizontal gallery (desktop), native swipe on phones; full showreel link here.
 6. How I work: four concrete habits, each with the real detail behind it (35 notes, break branches, 228 checks, review).
 7. Contact: "Working on something? Write to me." + the e-mail address as the big link; GitHub, LinkedIn, CV.
 Copy is first person and specific; serif italics only in the hero line and the two panel lines; no marquees.
 
 ## Case studies (work/*.html) and the article (writing/)
 Dark long-form, 68ch column, 19 px. Exactly one interaction per case study:
-Tonoz → "Try to leak it" (isolation layers); Adaptif → question workflow state machine (follows the code).
+Tonoz → "Try to leak it" (isolation layers); irl → no interaction, four phone screenshots; Adaptif → question workflow state machine (follows the code).
 The outbox and business-date figures live on the draft article. Figures are the verified components from v1,
 recoloured through the old CSS variable names in `css/longform.css`.
 
